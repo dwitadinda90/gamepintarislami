@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Pintar Islami - Edukasi & Petualangan Anak 6–12 Tahun</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --tomato: #FF595E;
+      --tomato-dark: #D62828;
+      --corn-yellow: #FFCA3A;
+      --corn-dark: #E09F3E;
+      --mint: #52B788;
+      --mint-light: #D8F3DC;
+      --cobalt: #1D4ED8;
+      --cobalt-dark: #1E3A8A;
+      --lime: #8AC926;
+      --lime-dark: #558B2F;
+      --warm-white: #FFFDF7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(155deg, #FFFDF7 0%, #FEFCE8 35%, #D8F3DC 75%, #DBEAFE 100%);
+      color: #1E293B;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-fredoka {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+    }
+
+    /* 3D Chunky Buttons - Palet Tomato, Corn Yellow, Mint, Cobalt, Lime */
+    .btn-tomato {
+      background: linear-gradient(180deg, #FF7579 0%, #FF595E 100%);
+      border-bottom: 5px solid #C92A2E;
+      color: #FFFFFF;
+      transition: transform 0.12s ease, border-bottom-width 0.12s ease, filter 0.15s ease;
+    }
+    .btn-tomato:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn-tomato:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+
+    .btn-corn {
+      background: linear-gradient(180deg, #FFD866 0%, #FFCA3A 100%);
+      border-bottom: 5px solid #D99B16;
+      color: #3B2800;
+      transition: transform 0.12s ease, border-bottom-width 0.12s ease, filter 0.15s ease;
+    }
+    .btn-corn:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn-corn:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+
+    .btn-mint {
+      background: linear-gradient(180deg, #6ED1A3 0%, #52B788 100%);
+      border-bottom: 5px solid #2D6A4F;
+      color: #FFFFFF;
+      transition: transform 0.12s ease, border-bottom-width 0.12s ease, filter 0.15s ease;
+    }
+    .btn-mint:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn-mint:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+
+    .btn-cobalt {
+      background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%);
+      border-bottom: 5px solid #1E3A8A;
+      color: #FFFFFF;
+      transition: transform 0.12s ease, border-bottom-width 0.12s ease, filter 0.15s ease;
+    }
+    .btn-cobalt:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); }
+    .btn-cobalt:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+
+    .btn-lime {
+      background: linear-gradient(180deg, #A3DF46 0%, #8AC926 100%);
+      border-bottom: 5px solid #4D7C0F;
+      color: #1A2E05;
+      transition: transform 0.12s ease, border-bottom-width 0.12s ease, filter 0.15s ease;
+    }
+    .btn-lime:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
+    .btn-lime:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+
+    .btn-warm {
+      background: #FFFDF7;
+      border: 2px solid #E2E8F0;
+      border-bottom: 4px solid #CBD5E1;
+      transition: transform 0.12s ease, border-bottom-width 0.12s ease;
+    }
+    .btn-warm:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+
+    /* Interactive Option Cards */
+    .option-card {
+      background: #FFFDF7;
+      border: 2.5px solid #CBD5E1;
+      border-bottom: 5px solid #94A3B8;
+      transition: all 0.15s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      border-color: #1D4ED8;
+      border-bottom-color: #1E3A8A;
+      background: #EFF6FF;
+      transform: translateY(-2px);
+    }
+    .option-selected {
+      background: #FEF9C3 !important;
+      border-color: #FFCA3A !important;
+      border-bottom-color: #D99B16 !important;
+    }
+    .option-correct {
+      background: #D8F3DC !important;
+      border-color: #52B788 !important;
+      border-bottom-color: #2D6A4F !important;
+      color: #1B4332 !important;
+    }
+    .option-wrong {
+      background: #FFE5E6 !important;
+      border-color: #FF595E !important;
+      border-bottom-color: #C92A2E !important;
+      color: #7F1D1D !important;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 3s ease-in-out infinite; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 202, 58, 0.65); }
+      50% { box-shadow: 0 0 0 10px rgba(255, 202, 58, 0); }
+    }
+    .pulse-treasure { animation: pulseGlow 1.8s infinite; }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #FFFDF7; }
+    ::-webkit-scrollbar-thumb { background: #52B788; border-radius: 9999px; }
+  </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen select-none">
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- MAIN CONTAINER -->
+  <div id="app" class="w-full max-w-2xl mx-auto px-3 sm:px-5 py-3 sm:py-5 flex-1 flex flex-col justify-between">
+
+    <!-- ==================== 1. BERANDA (HOME SCREEN) ==================== -->
+    <section id="screen-home" class="flex-1 flex flex-col justify-between animate-pop">
+      <div>
+        <!-- Top Header: Star Counter + Info, Settings, Sound -->
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="bg-[#FFFDF7] border-2 border-[#FFCA3A] shadow-sm rounded-2xl px-3.5 py-2 flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-[#FEF08A] border-2 border-[#E09F3E] flex items-center justify-center text-xl shadow-inner">
+              ⭐
+            </div>
+            <div class="leading-tight">
+              <div class="text-[10px] font-black tracking-wider text-[#D62828] uppercase">TOTAL BINTANG</div>
+              <div class="text-base sm:text-lg font-black text-slate-800">
+                <span id="home-stars">0</span> <span class="text-slate-400 font-bold">/</span> <span id="home-max-stars">750</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="openAgeModal()" title="Info Usia & Struktur Soal" class="btn-warm w-11 h-11 rounded-2xl flex items-center justify-center text-lg">
+              👶
+            </button>
+            <button onclick="openSettingsModal()" title="Pengaturan & Mode Guru" class="btn-warm w-11 h-11 rounded-2xl flex items-center justify-center text-lg">
+              ⚙️
+            </button>
+            <button onclick="toggleSound()" id="btn-sound-home" title="Suara" class="btn-warm w-11 h-11 rounded-2xl flex items-center justify-center text-lg">
+              🔊
+            </button>
+          </div>
+        </div>
+
+        <!-- Age Recommendation Badge -->
+        <div class="flex justify-center mb-3">
+          <button onclick="openAgeModal()" class="bg-[#FFCA3A] hover:brightness-105 border-2 border-[#D99B16] text-[#3B2800] px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide shadow-sm flex items-center gap-2 transition">
+            <span>🌙</span>
+            <span>EDUKASI ISLAMI ANAK 6–12 TAHUN</span>
+            <span class="bg-[#FF595E] text-white text-[10px] px-2 py-0.5 rounded-full">250 SOAL</span>
+          </button>
+        </div>
+
+        <!-- Central Mascot Card: Kakak Beradik Sholih & Sholihah -->
+        <div class="flex justify-center mb-3">
+          <div class="relative animate-float">
+            <div class="w-40 h-36 sm:w-44 sm:h-40 rounded-3xl bg-[#FFFDF7] border-4 border-[#52B788] shadow-lg flex items-center justify-center p-2 relative overflow-hidden">
+              <!-- Custom SVG Cartoon: Ali (Sholih) & Aisyah (Sholihah) -->
+              <svg viewBox="0 0 180 140" class="w-full h-full">
+                <!-- Background Mint & Cobalt Arch -->
+                <circle cx="90" cy="78" r="62" fill="#D8F3DC" />
+                <path d="M35 128 C35 45, 145 45, 145 128 Z" fill="#DBEAFE" />
+                <!-- Crescent & Stars -->
+                <circle cx="90" cy="24" r="9" fill="#FFCA3A" />
+                <circle cx="93" cy="22" r="7" fill="#D8F3DC" />
+
+                <!-- KAKAK ALI (Left - Cobalt Baju Koko & Lime Peci) -->
+                <g transform="translate(16, 26)">
+                  <path d="M16 98 C16 74, 64 74, 64 98 Z" fill="#1D4ED8" />
+                  <path d="M34 78 L40 90 L46 78 Z" fill="#FFCA3A" />
+                  <rect x="20" y="26" width="40" height="44" rx="20" fill="#FDE68A" stroke="#E09F3E" stroke-width="1.8" />
+                  <!-- Peci -->
+                  <path d="M20 40 C20 20, 60 20, 60 40 Z" fill="#8AC926" />
+                  <rect x="20" y="36" width="40" height="5" rx="2" fill="#1D4ED8" />
+                  <!-- Eyes & Smile -->
+                  <circle cx="32" cy="50" r="3.5" fill="#1E293B" />
+                  <circle cx="48" cy="50" r="3.5" fill="#1E293B" />
+                  <circle cx="33" cy="49" r="1.2" fill="#FFF" />
+                  <circle cx="49" cy="49" r="1.2" fill="#FFF" />
+                  <path d="M35 58 Q40 63 45 58" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+
+                <!-- ADIK AISYAH (Right - Tomato Hijab & Corn Yellow Dress) -->
+                <g transform="translate(94, 30)">
+                  <!-- Hijab Outer -->
+                  <path d="M14 50 C14 18, 66 18, 66 50 L70 92 L10 92 Z" fill="#FF595E" />
+                  <path d="M20 94 C20 74, 60 74, 60 94 Z" fill="#FFCA3A" />
+                  <!-- Face -->
+                  <rect x="22" y="28" width="36" height="40" rx="18" fill="#FDE68A" stroke="#E09F3E" stroke-width="1.5" />
+                  <!-- Ribbon on Hijab -->
+                  <circle cx="56" cy="28" r="5" fill="#FFCA3A" />
+                  <!-- Eyes & Smile -->
+                  <circle cx="33" cy="48" r="3.2" fill="#1E293B" />
+                  <circle cx="47" cy="48" r="3.2" fill="#1E293B" />
+                  <circle cx="34" cy="47" r="1.1" fill="#FFF" />
+                  <circle cx="48" cy="47" r="1.1" fill="#FFF" />
+                  <ellipse cx="29" cy="54" rx="3" ry="1.8" fill="#FB7185" opacity="0.7" />
+                  <ellipse cx="51" cy="54" rx="3" ry="1.8" fill="#FB7185" opacity="0.7" />
+                  <path d="M36 55 Q40 60 44 55" fill="none" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Lightbulb Badge Top Right -->
+            <div class="absolute -top-3 -right-3 w-11 h-11 rounded-2xl bg-[#FFCA3A] border-2 border-[#D99B16] shadow-md flex items-center justify-center text-xl">
+              💡
+            </div>
+
+            <!-- Ribbon Badge Bottom Left -->
+            <div class="absolute -bottom-3 -left-3 bg-[#FF595E] text-white text-xs font-black px-3.5 py-1 rounded-full border-2 border-white shadow-md tracking-wide uppercase">
+              12 MATERI + MISI
+            </div>
+          </div>
+        </div>
+
+        <!-- Title & Subtitle -->
+        <div class="text-center mb-2.5">
+          <h1 class="text-3xl sm:text-4xl font-black text-[#1D4ED8] tracking-tight leading-none uppercase">
+            GAME PINTAR ISLAMI
+          </h1>
+          <div class="text-lg sm:text-xl font-extrabold text-[#FF595E] mt-1">
+            Petualangan Ilmu Ali &amp; Aisyah
+          </div>
+        </div>
+
+        <!-- Tagline Pill -->
+        <div class="flex justify-center mb-2.5">
+          <div class="bg-[#D8F3DC] border-2 border-[#52B788] text-[#1B4332] px-4 py-1 rounded-full text-xs sm:text-sm font-black shadow-sm flex items-center gap-2">
+            <span>✨</span>
+            <span>"Tuntaskan 12 Materi &amp; Buka Petualangan Akhir!"</span>
+            <span>✨</span>
+          </div>
+        </div>
+
+        <!-- Progress Card -->
+        <div class="bg-[#FFFDF7] border-2 border-[#52B788] rounded-2xl p-3.5 shadow-sm mb-3.5">
+          <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold mb-1.5">
+            <span class="text-[#1D4ED8]">Progres Belajar &amp; Misi</span>
+            <span class="text-[#D62828]"><span id="home-completed-count">0</span> / <span id="home-total-questions">250</span> Soal Selesai</span>
+          </div>
+          <div class="w-full h-4 bg-[#FEF9C3] border border-[#E09F3E] rounded-full overflow-hidden p-0.5">
+            <div id="home-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#FF595E] via-[#FFCA3A] via-[#8AC926] to-[#1D4ED8] transition-all duration-500" style="width: 2%;"></div>
+          </div>
+          <div class="flex justify-between items-center mt-2 text-[11px] font-extrabold text-slate-600">
+            <span>📚 Materi Tuntas: <strong id="home-modules-done" class="text-[#2D6A4F]">0 / 12</strong></span>
+            <span>🗺️ Misi Akhir: <strong id="home-adv-status" class="text-[#D62828]">🔒 Terkunci</strong></span>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="space-y-2.5">
+          <button onclick="continueAdventure()" class="btn-tomato w-full py-3.5 px-5 rounded-2xl font-black text-base sm:text-lg shadow-md flex items-center justify-center gap-2.5">
+            <span class="text-2xl">🚀</span>
+            <span id="btn-continue-label">Mulai Tahap 1: Huruf Hijaiyah &amp; Arab</span>
+          </button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="showScreen('screen-levels')" class="btn-cobalt py-3 px-4 rounded-2xl font-black text-sm sm:text-base shadow-md flex items-center justify-center gap-2">
+              <span class="text-xl">📚</span>
+              <span>Peta 12 Materi (240 Soal)</span>
+            </button>
+
+            <button onclick="openFinalAdventure()" id="btn-home-adventure" class="btn-mint py-3 px-4 rounded-2xl font-black text-sm sm:text-base shadow-md flex items-center justify-center gap-2">
+              <span class="text-xl" id="home-adv-icon">🔒</span>
+              <span>Petualangan Ali &amp; Aisyah</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory Watermark -->
+      <footer class="text-center pt-4 pb-1">
+        <p class="text-xs font-extrabold text-slate-600 tracking-wide">prompt by jualinjualan @ 2026</p>
+      </footer>
+    </section>
+
+    <!-- ==================== 2. PETA 12 MATERI BERTINGKAT (LOCKED/UNLOCKED) ==================== -->
+    <section id="screen-levels" class="hidden flex-1 flex flex-col justify-between animate-pop">
+      <div>
+        <!-- Top Navigation -->
+        <div class="flex items-center justify-between mb-3">
+          <button onclick="showScreen('screen-home')" class="btn-warm px-3.5 py-2 rounded-2xl font-extrabold text-[#1D4ED8] text-xs sm:text-sm flex items-center gap-1.5">
+            <span>⬅️</span> <span>Beranda</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <div class="bg-[#FFFDF7] border-2 border-[#FFCA3A] rounded-2xl px-3 py-1.5 flex items-center gap-1.5 font-black text-xs sm:text-sm text-slate-800">
+              <span>⭐</span> <span id="levels-stars">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Header Card -->
+        <div class="bg-[#FFFDF7] border-2 border-[#1D4ED8] rounded-2xl p-3.5 mb-3 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-[#1D4ED8]">Peta Belajar 12 Materi Islami</h2>
+              <p class="text-xs font-bold text-slate-600 mt-0.5">
+                Setiap materi berisi <span class="text-[#FF595E] font-black">20 soal bervariasi</span> + pembahasan lengkap!
+              </p>
+            </div>
+            <span id="teacher-badge-indicator" class="hidden bg-[#FFCA3A] text-[#3B2800] text-[10px] font-black px-2.5 py-1 rounded-full border border-[#D99B16]">
+              🔓 MODE GURU
+            </span>
+          </div>
+        </div>
+
+        <!-- 12 Modules Grid -->
+        <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[58vh] overflow-y-auto pr-1 pb-2">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Final Adventure Gate Card at Bottom of Map -->
+        <div id="final-gate-card" class="mt-3 rounded-2xl p-3.5 border-3 transition">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Mandatory Watermark -->
+      <footer class="text-center pt-3 pb-1">
+        <p class="text-xs font-extrabold text-slate-600 tracking-wide">prompt by jualinjualan @ 2026</p>
+      </footer>
+    </section>
+
+    <!-- ==================== 3. LAYAR KUIS INTERAKTIF (5 VARIASI SOAL) ==================== -->
+    <section id="screen-game" class="hidden flex-1 flex flex-col justify-between animate-pop">
+      <div>
+        <!-- Top Quiz HUD -->
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <button onclick="confirmExitQuiz()" class="btn-warm px-3 py-2 rounded-2xl font-extrabold text-slate-700 text-xs flex items-center gap-1">
+            <span>🏠</span> <span>Menu</span>
+          </button>
+
+          <div class="bg-[#1D4ED8] text-white px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-black tracking-wide shadow-sm truncate max-w-[190px] sm:max-w-xs">
+            <span id="quiz-module-title">Materi 1</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="useHint()" id="btn-hint" class="bg-[#FFCA3A] hover:brightness-105 border-2 border-[#D99B16] text-[#3B2800] px-2.5 py-1.5 rounded-2xl font-black text-xs flex items-center gap-1 shadow-sm">
+              <span>💡</span> <span>Bantu</span>
+            </button>
+            <button onclick="toggleSound()" id="btn-sound-game" class="btn-warm w-9 h-9 rounded-2xl flex items-center justify-center text-sm">
+              🔊
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress & Question Type Info -->
+        <div class="bg-[#FFFDF7] border-2 border-[#52B788] rounded-2xl p-2.5 mb-3 shadow-sm">
+          <div class="flex justify-between items-center text-xs font-extrabold mb-1.5">
+            <span class="text-[#1D4ED8]">Soal <span id="quiz-q-num">1</span> / <span id="quiz-q-total">20</span></span>
+            <span id="quiz-type-badge" class="bg-[#FF595E] text-white text-[10px] px-2.5 py-0.5 rounded-full uppercase">Pilihan Ganda</span>
+          </div>
+          <div class="w-full h-3 bg-[#D8F3DC] rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#52B788] via-[#FFCA3A] to-[#FF595E] rounded-full transition-all duration-300" style="width: 5%;"></div>
+          </div>
+        </div>
+
+        <!-- Question Card & Visual Illustration -->
+        <div class="bg-[#FFFDF7] border-3 border-[#1D4ED8] rounded-3xl p-4 shadow-md mb-3">
+          <div class="flex justify-between items-center mb-2">
+            <span id="quiz-diff-badge" class="bg-[#8AC926] text-[#1A2E05] text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">
+              🌱 Mudah
+            </span>
+            <span class="text-xs font-black text-[#D99B16]">+3 ⭐</span>
+          </div>
+
+          <!-- Visual Scene / Arabic Illustration -->
+          <div id="quiz-visual-box" class="w-full bg-gradient-to-br from-[#DBEAFE] via-[#FFFDF7] to-[#D8F3DC] border-2 border-[#93C5FD] rounded-2xl p-3 mb-3 flex flex-col items-center justify-center min-h-[105px]">
+            <!-- Dynamic visual -->
+          </div>
+
+          <!-- Question Prompt -->
+          <h3 id="quiz-question-text" class="text-base sm:text-lg font-black text-slate-800 text-center leading-snug">
+            Pertanyaan...
+          </h3>
+
+          <!-- Hint Box -->
+          <div id="quiz-hint-box" class="hidden mt-2.5 bg-[#FEF9C3] border-2 border-[#FFCA3A] rounded-xl p-2.5 text-xs font-bold text-[#3B2800] flex items-start gap-2">
+            <span class="text-base">💡</span>
+            <span id="quiz-hint-text">Petunjuk...</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Answer Interaction Area (Supports 5 Question Types) -->
+        <div id="quiz-answer-area" class="mb-3">
+          <!-- Rendered based on q.type: 'mc', 'multi', 'tf', 'short', 'match' -->
+        </div>
+
+        <!-- Immediate Feedback Banner -->
+        <div id="quiz-feedback-box" class="hidden rounded-2xl p-3.5 border-2 mb-3 animate-pop">
+          <div class="flex items-start gap-2.5">
+            <div id="feedback-icon" class="text-2xl mt-0.5">🎉</div>
+            <div class="flex-1">
+              <div id="feedback-title" class="font-black text-sm sm:text-base">MasyaAllah, Benar!</div>
+              <p id="feedback-explanation" class="text-xs sm:text-sm font-bold mt-0.5 leading-snug">Pembahasan...</p>
+            </div>
+          </div>
+          <button onclick="nextQuestion()" class="btn-cobalt w-full mt-3 py-2.5 rounded-xl font-black text-sm sm:text-base shadow">
+            Lanjut Soal Berikutnya ➡️
+          </button>
+        </div>
+      </div>
+
+      <!-- Mandatory Watermark -->
+      <footer class="text-center pt-2 pb-1">
+        <p class="text-xs font-extrabold text-slate-600 tracking-wide">prompt by jualinjualan @ 2026</p>
+      </footer>
+    </section>
+
+    <!-- ==================== 4. HASIL & PEMBAHASAN LENGKAP PER MATERI ==================== -->
+    <section id="screen-review" class="hidden flex-1 flex flex-col justify-between animate-pop">
+      <div>
+        <!-- Summary Header Card -->
+        <div class="bg-[#FFFDF7] border-4 border-[#52B788] rounded-3xl p-4 sm:p-5 shadow-lg text-center mb-4">
+          <div class="inline-block bg-[#FFCA3A] text-[#3B2800] text-xs font-black px-3.5 py-1 rounded-full mb-2">
+            ALHAMDULILLAH! MATERI SELESAI
+          </div>
+          <h2 id="review-module-title" class="text-xl sm:text-2xl font-black text-[#1D4ED8]">Materi 1 Selesai</h2>
+          <div id="review-stars-icons" class="text-3xl tracking-widest my-1.5">⭐⭐⭐</div>
+          <div class="text-sm sm:text-base font-black text-slate-800">
+            Skor Kamu: <span id="review-score" class="text-[#2D6A4F]">20</span> / <span id="review-total">20</span> Benar
+          </div>
+          <p id="review-unlock-msg" class="text-xs font-extrabold text-[#D62828] mt-1">
+            🔓 Materi berikutnya telah terbuka!
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-4">
+            <button onclick="proceedAfterReview()" id="btn-review-next" class="btn-lime py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm shadow">
+              🚀 Materi Berikutnya
+            </button>
+            <button onclick="replayCurrentModule()" class="btn-corn py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm shadow">
+              🔄 Ulangi Materi Ini
+            </button>
+            <button onclick="showScreen('screen-levels')" class="btn-cobalt py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm shadow">
+              🗺️ Peta Materi
+            </button>
+          </div>
+        </div>
+
+        <!-- Detailed Review List of All 20 Questions Worked On -->
+        <div class="bg-[#FFFDF7] border-2 border-[#1D4ED8] rounded-2xl p-3.5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base sm:text-lg font-black text-[#1D4ED8] flex items-center gap-2">
+              <span>📖</span> <span>Pembahasan Lengkap (20 Soal)</span>
+            </h3>
+            <span class="text-[11px] font-extrabold bg-[#D8F3DC] text-[#1B4332] px-2.5 py-0.5 rounded-full">
+              Evaluasi Belajar
+            </span>
+          </div>
+
+          <div id="review-list-container" class="space-y-3 max-h-[48vh] overflow-y-auto pr-1">
+            <!-- Populated dynamically with every question, user's answer, correct answer & explanation -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory Watermark -->
+      <footer class="text-center pt-3 pb-1">
+        <p class="text-xs font-extrabold text-slate-600 tracking-wide">prompt by jualinjualan @ 2026</p>
+      </footer>
+    </section>
+
+    <!-- ==================== 5. GAME PETUALANGAN KAKAK BERADIK SHOLIH & SHOLIHAH ==================== -->
+    <section id="screen-adventure" class="hidden flex-1 flex flex-col justify-between animate-pop">
+      <div>
+        <!-- Top HUD -->
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <button onclick="showScreen('screen-home')" class="btn-warm px-3 py-1.5 rounded-2xl font-extrabold text-[#1D4ED8] text-xs flex items-center gap-1">
+            <span>⬅️</span> <span>Beranda</span>
+          </button>
+          <div class="bg-[#FF595E] text-white px-3.5 py-1 rounded-full text-xs font-black shadow-sm">
+            🗺️ Petualangan Ali &amp; Aisyah
+          </div>
+          <div class="bg-[#FFFDF7] border-2 border-[#FFCA3A] px-3 py-1 rounded-2xl text-xs font-black text-slate-800">
+            🧰 Peti: <span id="adv-chests-count">0</span>/5
+          </div>
+        </div>
+
+        <!-- Story & Mission Banner -->
+        <div class="bg-[#FFFDF7] border-2 border-[#52B788] rounded-2xl p-2.5 mb-2.5 shadow-sm flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-[#D8F3DC] border-2 border-[#52B788] flex items-center justify-center text-2xl shrink-0">
+            🕌
+          </div>
+          <div class="text-xs font-bold text-slate-700 leading-snug">
+            Gerakkan <strong class="text-[#1D4ED8]">Ali</strong> &amp; <strong class="text-[#FF595E]">Aisyah</strong> menuju semua <strong class="text-[#D99B16]">5 Peti Ilmu 🧰</strong>, pecahkan soalnya, lalu capai <strong class="text-[#2D6A4F]">Masjid Cahaya 🕌</strong>!
+          </div>
+        </div>
+
+        <!-- Interactive Adventure Map Grid (8x7 Scenic Islamic World) -->
+        <div class="bg-[#FFFDF7] border-4 border-[#1D4ED8] rounded-3xl p-2.5 shadow-lg mb-3">
+          <div id="adventure-map-grid" class="grid grid-cols-8 gap-1 sm:gap-1.5 aspect-[8/7] w-full bg-gradient-to-b from-[#D8F3DC] to-[#FEF9C3] p-1.5 rounded-2xl border-2 border-[#52B788]">
+            <!-- 56 Tiles populated dynamically -->
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap justify-center gap-3 mt-2 text-[10px] sm:text-[11px] font-extrabold text-slate-600">
+            <span>👦👧 Ali &amp; Aisyah</span>
+            <span>🧰 Peti Misi Soal</span>
+            <span>⭐ Bintang Bonus</span>
+            <span>🌴 Taman Kurma (Rintangan)</span>
+            <span>🕌 Masjid Tujuan</span>
+          </div>
+        </div>
+
+        <!-- D-Pad Touch & Keyboard Controls (Atas, Bawah, Kiri, Kanan) -->
+        <div class="flex items-center justify-between gap-3 bg-[#FFFDF7] border-2 border-[#FFCA3A] rounded-3xl p-3 shadow-sm">
+          <div class="text-xs font-bold text-slate-600 max-w-[175px] sm:max-w-[230px]">
+            <div class="font-black text-[#1D4ED8] text-sm mb-0.5">🎮 Kontrol Arah</div>
+            Gunakan tombol arah di samping atau tombol panah keyboard (⬆️ ⬇️ ⬅️ ➡️) untuk melangkah!
+          </div>
+
+          <!-- Directional Pad -->
+          <div class="grid grid-cols-3 gap-1.5 w-36 sm:w-40 shrink-0">
+            <div></div>
+            <button onclick="moveAdventure(0, -1)" aria-label="Atas" class="btn-cobalt h-11 sm:h-12 rounded-xl font-black text-lg flex items-center justify-center shadow">
+              ⬆️
+            </button>
+            <div></div>
+
+            <button onclick="moveAdventure(-1, 0)" aria-label="Kiri" class="btn-cobalt h-11 sm:h-12 rounded-xl font-black text-lg flex items-center justify-center shadow">
+              ⬅️
+            </button>
+            <div class="h-11 sm:h-12 rounded-xl bg-[#FEF9C3] border-2 border-[#FFCA3A] flex items-center justify-center text-base">
+              🧭
+            </div>
+            <button onclick="moveAdventure(1, 0)" aria-label="Kanan" class="btn-cobalt h-11 sm:h-12 rounded-xl font-black text-lg flex items-center justify-center shadow">
+              ➡️
+            </button>
+
+            <div></div>
+            <button onclick="moveAdventure(0, 1)" aria-label="Bawah" class="btn-cobalt h-11 sm:h-12 rounded-xl font-black text-lg flex items-center justify-center shadow">
+              ⬇️
+            </button>
+            <div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory Watermark -->
+      <footer class="text-center pt-3 pb-1">
+        <p class="text-xs font-extrabold text-slate-600 tracking-wide">prompt by jualinjualan @ 2026</p>
+      </footer>
+    </section>
+
+  </div>
+
+  <!-- ==================== MODAL: ADVENTURE CHEST QUIZ ==================== -->
+  <div id="modal-adv-quiz" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF7] border-4 border-[#FFCA3A] rounded-3xl max-w-md w-full p-5 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-2">
+        <span class="bg-[#FF595E] text-white text-xs font-black px-3 py-1 rounded-full">🧰 PETI HARTA ILMU</span>
+        <span class="text-xs font-black text-[#1D4ED8]" id="adv-q-badge">Misi 1 / 5</span>
+      </div>
+      <div id="adv-q-visual" class="bg-[#D8F3DC] border-2 border-[#52B788] rounded-2xl p-3 text-center my-2.5">
+        <div id="adv-q-icon" class="text-4xl mb-1">🌟</div>
+        <div id="adv-q-text" class="text-sm sm:text-base font-black text-slate-800">Pertanyaan misi...</div>
+      </div>
+      <div id="adv-q-options" class="space-y-2 mb-3">
+        <!-- Options -->
+      </div>
+      <div id="adv-q-feedback" class="hidden rounded-xl p-2.5 text-xs font-bold mb-2"></div>
+      <p class="text-center text-[11px] font-extrabold text-slate-500 mt-2">prompt by jualinjualan @ 2026</p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADVENTURE VICTORY CERTIFICATE ==================== -->
+  <div id="modal-adv-win" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF7] border-4 border-[#8AC926] rounded-3xl max-w-md w-full p-5 shadow-2xl text-center animate-pop">
+      <div class="inline-block bg-[#FFCA3A] text-[#3B2800] text-xs font-black px-4 py-1 rounded-full mb-2">
+        🏆 MISI PETUALANGAN SELESAI!
+      </div>
+      <div class="text-6xl my-2 animate-float">🕌✨</div>
+      <h3 class="text-2xl font-black text-[#1D4ED8]">MasyaAllah, Hebat!</h3>
+      <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1 mb-3 leading-relaxed">
+        Ali dan Aisyah telah berhasil membuka semua Peti Ilmu dan tiba di <strong>Masjid Cahaya Ilmu</strong> dengan selamat! Kamu adalah Anak Pintar Islami sejati!
+      </p>
+      <div class="bg-[#D8F3DC] border-2 border-[#52B788] rounded-2xl p-3 mb-4 text-xs font-black text-[#1B4332]">
+        🎁 Bonus Hadiah Petualangan: +30 ⭐ Bintang!
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="resetAdventureMap()" class="btn-corn py-2.5 rounded-xl font-black text-xs sm:text-sm">
+          🔄 Main Petualangan Lagi
+        </button>
+        <button onclick="closeAdvWinModal()" class="btn-cobalt py-2.5 rounded-xl font-black text-xs sm:text-sm">
+          🏠 Kembali ke Beranda
+        </button>
+      </div>
+      <p class="text-center text-[11px] font-extrabold text-slate-500 mt-3">prompt by jualinjualan @ 2026</p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AGE & TOTAL QUESTIONS INFO ==================== -->
+  <div id="modal-age" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF7] border-4 border-[#52B788] rounded-3xl max-w-md w-full p-5 shadow-2xl animate-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-2">
+        <span class="bg-[#D8F3DC] text-[#1B4332] font-black text-xs px-3 py-1 rounded-full">PANDUAN ANAK &amp; ORANG TUA</span>
+        <button onclick="closeAgeModal()" class="w-8 h-8 rounded-full bg-slate-200 font-black text-slate-700">✕</button>
+      </div>
+      <h3 class="text-xl font-black text-[#1D4ED8] mb-1.5">👶 Rekomendasi Usia: 6–12 Tahun</h3>
+      <p class="text-xs font-bold text-slate-700 mb-3 leading-relaxed">
+        Total keseluruhan terdapat <strong>250 Soal</strong> (12 Materi × 20 Soal = 240 Soal Materi + 10 Bank Soal Petualangan Akhir) dengan 5 variasi bentuk soal:
+      </p>
+      <div class="space-y-2 text-xs font-bold mb-4">
+        <div class="bg-[#D8F3DC] border border-[#52B788] rounded-xl p-2.5">
+          <strong>🌱 Tahap 1–4 (Mudah • Usia 6–8 Tahun):</strong> Hijaiyah, Angka Arab, Rukun Iman &amp; Islam, Sholat, Wudhu, Puasa, Hari Raya &amp; Bulan Hijriyah.
+        </div>
+        <div class="bg-[#FEF9C3] border border-[#FFCA3A] rounded-xl p-2.5">
+          <strong>🔥 Tahap 5–8 (Sedang • Usia 8–10 Tahun):</strong> Kisah Nabi Muhammad, Ibrahim, Nuh, Musa, Isa, 25 Nabi &amp; Rasul, 10 Malaikat, Sifat Allah &amp; Asmaul Husna.
+        </div>
+        <div class="bg-[#DBEAFE] border border-[#1D4ED8] rounded-xl p-2.5">
+          <strong>🚀 Tahap 9–12 (Sulit • Usia 10–12 Tahun):</strong> Doa &amp; Surat Pendek, Hadits Pilihan, Kalimat Thayyibah &amp; Akhlak, Hari Kiamat, Surga &amp; Neraka.
+        </div>
+      </div>
+      <button onclick="closeAgeModal()" class="btn-cobalt w-full py-2.5 rounded-xl font-black text-sm">
+        Siap Belajar &amp; Berpetualang! 👍
+      </button>
+      <p class="text-center text-[11px] font-extrabold text-slate-500 mt-3">prompt by jualinjualan @ 2026</p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SETTINGS & TEACHER MODE ==================== -->
+  <div id="modal-settings" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF7] border-4 border-[#1D4ED8] rounded-3xl max-w-md w-full p-5 shadow-2xl animate-pop">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-xl font-black text-[#1D4ED8]">⚙️ Pengaturan Game</h3>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-slate-200 font-black text-slate-700">✕</button>
+      </div>
+
+      <div class="space-y-3 mb-4">
+        <div class="bg-white border-2 border-slate-200 rounded-2xl p-3 flex items-center justify-between">
+          <div>
+            <div class="font-black text-sm text-slate-800">Efek Suara Ceria</div>
+            <div class="text-xs font-bold text-slate-500">Suara klik, benar &amp; perayaan</div>
+          </div>
+          <button onclick="toggleSound()" id="btn-sound-modal" class="px-4 py-2 rounded-xl font-black text-xs bg-[#8AC926] text-[#1A2E05]">
+            AKTIF 🔊
+          </button>
+        </div>
+
+        <div class="bg-[#FEF9C3] border-2 border-[#FFCA3A] rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-black text-sm text-[#3B2800]">🔓 Mode Guru / Uji Coba</div>
+            <div class="text-[11px] font-bold text-slate-600">Buka sementara semua 12 materi &amp; petualangan akhir</div>
+          </div>
+          <button onclick="toggleTeacherMode()" id="btn-teacher-mode" class="px-3.5 py-2 rounded-xl font-black text-xs bg-slate-300 text-slate-800 shrink-0">
+            NONAKTIF
+          </button>
+        </div>
+
+        <div class="bg-white border-2 border-slate-200 rounded-2xl p-3">
+          <div class="font-black text-sm text-slate-800 mb-1">Reset Progres Belajar</div>
+          <button onclick="confirmResetProgress()" id="btn-reset-confirm" class="w-full py-2 rounded-xl font-black text-xs bg-[#FFE5E6] hover:bg-red-200 text-[#D62828] border border-[#FF595E]">
+            🗑️ Hapus Semua Progres &amp; Kunci Ulang
+          </button>
+        </div>
+      </div>
+
+      <button onclick="closeSettingsModal()" class="btn-tomato w-full py-2.5 rounded-xl font-black text-sm">
+        Simpan &amp; Tutup
+      </button>
+      <p class="text-center text-[11px] font-extrabold text-slate-500 mt-3">prompt by jualinjualan @ 2026</p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EXIT QUIZ CONFIRM ==================== -->
+  <div id="modal-exit" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF7] border-4 border-[#FF595E] rounded-3xl max-w-sm w-full p-5 shadow-2xl text-center animate-pop">
+      <div class="text-4xl mb-2">🤔</div>
+      <h3 class="text-xl font-black text-[#1D4ED8] mb-1">Keluar dari Materi Ini?</h3>
+      <p class="text-xs font-bold text-slate-600 mb-4">Progres pengerjaan pada materi yang sedang berlangsung belum disimpan.</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="closeExitModal()" class="btn-mint py-2.5 rounded-xl font-black text-sm">
+          Lanjut Jawab
+        </button>
+        <button onclick="exitToHome()" class="btn-warm py-2.5 rounded-xl text-slate-700 font-black text-sm">
+          Ke Menu
+        </button>
+      </div>
+      <p class="text-center text-[11px] font-extrabold text-slate-500 mt-3">prompt by jualinjualan @ 2026</p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOCKED STAGE TOAST ==================== -->
+  <div id="modal-locked" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF7] border-4 border-[#FFCA3A] rounded-3xl max-w-sm w-full p-5 shadow-2xl text-center animate-pop">
+      <div class="text-5xl mb-2">🔒</div>
+      <h3 class="text-xl font-black text-[#1D4ED8] mb-1">Tahap Masih Terkunci!</h3>
+      <p id="locked-modal-msg" class="text-xs sm:text-sm font-bold text-slate-700 mb-4 leading-relaxed">
+        Selesaikan materi sebelumnya terlebih dahulu untuk membuka tahap ini ya!
+      </p>
+      <button onclick="closeLockedModal()" class="btn-cobalt w-full py-2.5 rounded-xl font-black text-sm">
+        Baik, Aku Mengerti! 💪
+      </button>
+      <p class="text-center text-[11px] font-extrabold text-slate-500 mt-3">prompt by jualinjualan @ 2026</p>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. WEB AUDIO SOUND EFFECTS
+       ========================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, type, duration, delay = 0, vol = 0.14) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playClick() { playTone(540, 'sine', 0.07, 0, 0.11); }
+    function playLocked() { playTone(210, 'sawtooth', 0.15, 0, 0.1); playTone(170, 'sawtooth', 0.18, 0.12, 0.1); }
+    function playCorrect() {
+      playTone(523.25, 'triangle', 0.13, 0, 0.16);
+      playTone(659.25, 'triangle', 0.13, 0.09, 0.16);
+      playTone(783.99, 'triangle', 0.22, 0.18, 0.18);
+    }
+    function playWrong() {
+      playTone(290, 'sawtooth', 0.14, 0, 0.1);
+      playTone(220, 'sawtooth', 0.2, 0.12, 0.1);
+    }
+    function playFanfare() {
+      [523.25, 659.25, 783.99, 1046.50].forEach((n, i) => playTone(n, 'triangle', 0.24, i * 0.11, 0.18));
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) playClick();
+      updateSoundButtons();
+    }
+
+    function updateSoundButtons() {
+      const icon = soundEnabled ? '🔊' : '🔇';
+      ['btn-sound-home', 'btn-sound-game'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = icon;
+      });
+      const mBtn = document.getElementById('btn-sound-modal');
+      if (mBtn) {
+        mBtn.textContent = soundEnabled ? 'AKTIF 🔊' : 'MATI 🔇';
+        mBtn.className = soundEnabled
+          ? 'px-4 py-2 rounded-xl font-black text-xs bg-[#8AC926] text-[#1A2E05]'
+          : 'px-4 py-2 rounded-xl font-black text-xs bg-slate-300 text-slate-700';
+      }
+    }
+
+    /* ==========================================================================
+       2. 12 MATERI UTAMA (MASING-MASING 20 SOAL = 240 SOAL + 10 SOAL MISI = 250 SOAL)
+       Variasi 5 Tipe Soal di setiap materi:
+       - 'mc'    : Pilihan Ganda (1 jawaban tepat)
+       - 'multi' : Pilihan Ganda Kompleks (lebih dari 1 jawaban tepat)
+       - 'tf'    : Benar / Salah (True / False)
+       - 'short' : Isian Singkat
+       - 'match' : Menjodohkan (Select Option dropdown)
+       ========================================================================== */
+    const MODULES_META = [
+      { id: 1, title: 'Materi 1: Huruf Hijaiyah & Angka Arab', diff: 'Mudah (6–8 Th)', icon: '🕌', color: '#52B788' },
+      { id: 2, title: 'Materi 2: Rukun Iman & Rukun Islam', diff: 'Mudah (6–8 Th)', icon: '🕋', color: '#1D4ED8' },
+      { id: 3, title: 'Materi 3: Sholat & Wudhu', diff: 'Mudah (6–8 Th)', icon: '💧', color: '#FF595E' },
+      { id: 4, title: 'Materi 4: Puasa, Hari Raya & Bulan Hijriyah', diff: 'Mudah (6–8 Th)', icon: '🌙', color: '#FFCA3A' },
+      { id: 5, title: 'Materi 5: Kisah Nabi Muhammad, Ibrahim, Nuh, Musa & Isa', diff: 'Sedang (8–10 Th)', icon: '🌟', color: '#8AC926' },
+      { id: 6, title: 'Materi 6: Mengenal 25 Nabi & Rasul Allah', diff: 'Sedang (8–10 Th)', icon: '📜', color: '#1D4ED8' },
+      { id: 7, title: 'Materi 7: 10 Nama Malaikat & Tugasnya', diff: 'Sedang (8–10 Th)', icon: '👼', color: '#52B788' },
+      { id: 8, title: 'Materi 8: Sifat-Sifat Allah & Asmaul Husna', diff: 'Sedang (8–10 Th)', icon: '☝️', color: '#FF595E' },
+      { id: 9, title: 'Materi 9: Doa-Doa & Surat-Surat Pendek', diff: 'Sulit (10–12 Th)', icon: '📖', color: '#FFCA3A' },
+      { id: 10, title: 'Materi 10: Hadits-Hadits Pendek Pilihan', diff: 'Sulit (10–12 Th)', icon: '🎓', color: '#8AC926' },
+      { id: 11, title: 'Materi 11: Kalimat Thayyibah & Perbuatan Terpuji', diff: 'Sulit (10–12 Th)', icon: '💖', color: '#52B788' },
+      { id: 12, title: 'Materi 12: Hari Kiamat, Surga & Neraka', diff: 'Sulit (10–12 Th)', icon: '⚖️', color: '#1D4ED8' }
+    ];
+
+    // Helper constructors to cleanly build all 240 richly illustrated questions
+    const MC = (modId, diff, icon, arabic, cap, q, opts, ans, hint, exp) => ({
+      modId, type: 'mc', diff, icon, arabic, cap, q, opts, ans, hint, exp
+    });
+    const MULTI = (modId, diff, icon, arabic, cap, q, opts, ansArr, hint, exp) => ({
+      modId, type: 'multi', diff, icon, arabic, cap, q, opts, ans: ansArr, hint, exp
+    });
+    const TF = (modId, diff, icon, arabic, cap, q, ansBool, hint, exp) => ({
+      modId, type: 'tf', diff, icon, arabic, cap, q, ans: ansBool, hint, exp
+    });
+    const SHORT = (modId, diff, icon, arabic, cap, q, validList, displayAns, hint, exp) => ({
+      modId, type: 'short', diff, icon, arabic, cap, q, valid: validList, ansText: displayAns, hint, exp
+    });
+    const MATCH = (modId, diff, icon, arabic, cap, q, pairs, hint, exp) => ({
+      modId, type: 'match', diff, icon, arabic, cap, q, pairs, hint, exp
+    });
+
+    const ALL_QUESTIONS = [
+      // ==================== MATERI 1: HURUF HIJAIYAH & ANGKA ARAB (20 SOAL) ====================
+      MC(1,'Mudah','🕌','ا','Huruf pembuka dalam Al-Qur\'an','Huruf hijaiyah pertama yang bentuknya tegak lurus seperti angka 1 adalah...',
+        [{i:'1️⃣',t:'Alif'},{i:'🅱️',t:'Ba'},{i:'🌙',t:'Mim'},{i:'🌊',t:'Nun'}],0,'Huruf pertama saat belajar Iqro.','Alif (ا) adalah huruf pertama dalam susunan huruf hijaiyah.'),
+      MC(1,'Mudah','🅱️','ب','Satu titik di bagian bawah','Huruf hijaiyah di atas memiliki satu titik di bawah dan dibaca...',
+        [{i:'🅰️',t:'Alif'},{i:'🅱️',t:'Ba'},{i:'🌴',t:'Ta'},{i:'❄️',t:'Tsa'}],1,'Bentuknya seperti perahu dengan 1 titik di bawah.','Huruf ب dibaca Ba karena bertitik satu di bawah.'),
+      MC(1,'Mudah','✨','ش','Tiga titik di atas lengkungan','Berapakah jumlah titik pada huruf Syin (ش)?',
+        [{i:'0️⃣',t:'0 titik'},{i:'1️⃣',t:'1 titik'},{i:'2️⃣',t:'2 titik'},{i:'3️⃣',t:'3 titik'}],3,'Sin polos, sedangkan Syin bertitik tiga.','Huruf Syin (ش) memiliki 3 titik di atas.'),
+      MC(1,'Mudah','1️⃣','وَاحِدٌ (١)','Angka pertama Bahasa Arab','Dalam bahasa Arab, angka 1 (satu) disebut...',
+        [{i:'',t:'Wahidun'},{i:'',t:'Itsnani'},{i:'',t:'Tsalatsatun'},{i:'',t:'Arba\'atun'}],0,'Mirip dengan sifat Allah Al-Wahid (Maha Esa).','Wahidun (وَاحِدٌ) artinya 1 dalam bahasa Arab.'),
+      MC(1,'Mudah','5️⃣','خَمْسَةٌ (٥)','Jumlah jari pada satu tangan','Bahasa Arab dari angka 5 (lima) adalah...',
+        [{i:'',t:'Tsalatsatun'},{i:'',t:'Khamsatun'},{i:'',t:'Sab\'atun'},{i:'',t:'Asyaratun'}],1,'Dimulai dengan bunyi huruf Kha (خ).','Khamsatun (خَمْسَةٌ) artinya 5 dalam bahasa Arab.'),
+      MC(1,'Mudah','🔟','عَشَرَةٌ (١٠)','Jumlah jari kedua tangan','Angka 10 (sepuluh) dalam bahasa Arab adalah...',
+        [{i:'',t:'Tsamaniyatun'},{i:'',t:'Tis\'atun'},{i:'',t:'Asyaratun'},{i:'',t:'Sittatun'}],2,'Diawali huruf \'Ain (ع).','Asyaratun (عَشَرَةٌ) artinya 10 dalam bahasa Arab.'),
+      MULTI(1,'Sedang','🔠','ج - ح - خ','Pilih semua jawaban yang benar!','Manakah di antara huruf berikut yang termasuk kelompok 3 huruf kembar Hijaiyah? (Pilih 3 jawaban)',
+        [{i:'1️⃣',t:'Jim (ج)'},{i:'0️⃣',t:'Ha (ح)'},{i:'🔝',t:'Kho (خ)'},{i:'🌊',t:'Wawu (و)'}],[0,1,2],'Bentuk badannya sama, hanya berbeda letak titiknya.','Jim (ج), Ha (ح), dan Kho (خ) adalah tiga huruf kembar dalam hijaiyah.'),
+      MULTI(1,'Sedang','✏️','بَ - بِ - بُ','Tanda baca dasar Al-Qur\'an','Manakah yang termasuk nama tanda baca (harakat) vokal dasar dalam Al-Qur\'an? (Pilih 3 jawaban)',
+        [{i:'⬆️',t:'Fathah (bunyi a)'},{i:'⬇️',t:'Kasrah (bunyi i)'},{i:'🌀',t:'Dhammah (bunyi u)'},{i:'🚗',t:'Nun mati'}],[0,1,2],'Tiga tanda vokal utama adalah a, i, dan u.','Fathah, Kasrah, dan Dhammah adalah tiga harakat vokal dasar.'),
+      MULTI(1,'Sedang','🔔','ق ط ب ج د','Huruf Qalqalah (pantulan)','Manakah di bawah ini yang termasuk huruf Qalqalah? (Pilih 3 jawaban)',
+        [{i:'',t:'Qaf (ق)'},{i:'',t:'Tha (ط)'},{i:'',t:'Dal (د)'},{i:'',t:'Mim (م)'}],[0,1,2],'Ingat singkatan Baju Di Thoqo (ب ج د ط ق).','Huruf Qalqalah terdiri dari ق، ط، ب، ج، د.'),
+      MULTI(1,'Sedang','🔢','٢ - ٤ - ٦','Angka genap Bahasa Arab','Manakah pasangan angka bahasa Arab yang bernilai GENAP (2 dan 4)? (Pilih 2 jawaban)',
+        [{i:'',t:'Itsnani'},{i:'',t:'Arba\'atun'},{i:'',t:'Wahidun'},{i:'',t:'Tsalatsatun'}],[0,1],'Cari arti dari 2 dan 4 dalam bahasa Arab.','Itsnani artinya 2 dan Arba\'atun artinya 4.'),
+      TF(1,'Mudah','📖','ي','Huruf penutup susunan Hijaiyah','Huruf Ya (ي) adalah huruf terakhir dalam susunan huruf hijaiyah.',true,'Urutan dimulai dari Alif dan diakhiri Ya.','Benar! Huruf Ya (ي) berada di urutan paling akhir huruf hijaiyah.'),
+      TF(1,'Mudah','🔢','سَبْعَةٌ (٧)','Angka tujuh Bahasa Arab','Dalam bahasa Arab, kata "Sab\'atun" (سَبْعَةٌ) memiliki arti angka 9.',false,'Sab\'atun berasal dari akar kata tujuh (seperti tujuh langit).','Salah! Sab\'atun artinya 7, sedangkan 9 adalah Tis\'atun.'),
+      TF(1,'Sedang','☀️','اَلشَّمْسُ','Hukum Alif Lam','Pada kata "Asy-Syamsu", huruf Lam tidak dibaca jelas karena melebur ke huruf Syin (Alif Lam Syamsiyah).',true,'Alif Lam bertemu huruf Syin (ش).','Benar! Itu adalah contoh bacaan Alif Lam Syamsiyah.'),
+      TF(1,'Sedang','🛑','بْ','Tanda baca mati','Tanda harakat Sukun ( ْ ) menandakan bahwa huruf hijaiyah tersebut dibaca mati atau konsonan.',true,'Contoh: أب dibaca "Ab".','Benar! Harakat sukun membuat huruf dibaca mati.'),
+      SHORT(1,'Mudah','🅰️','ا','Huruf pertama Al-Qur\'an','Ketik nama huruf hijaiyah pertama yang berbunyi "A" (5 huruf):',['alif'],'Alif','Hurufnya tegak lurus seperti angka 1.','Huruf hijaiyah pertama adalah Alif.'),
+      SHORT(1,'Mudah','2️⃣','اِثْنَانِ (٢)','Angka dua Bahasa Arab','Angka 1 adalah Wahidun, maka angka 2 dalam bahasa Arab adalah...',['itsnani','isnani','itsnan'],'Itsnani','Diawali huruf Alif kasrah dan Tsa sukun.','Itsnani (اِثْنَانِ) berarti 2 dalam bahasa Arab.'),
+      SHORT(1,'Sedang','⬇️','بِ','Harakat di bawah huruf','Tanda garis di bawah huruf hijaiyah yang berbunyi vokal "i" disebut harakat...',['kasrah','kasroh'],'Kasrah','Fathah di atas, ... di bawah.','Kasrah adalah tanda baca di bawah huruf yang berbunyi "i".'),
+      MATCH(1,'Mudah','🔢','١ - ٢ - ٣','Jodohkan Angka Arab 1–3','Pasangkan angka Arab di kiri dengan bacaannya yang tepat di kanan!',
+        [{left:'Angka ١ (1)',right:'Wahidun'},{left:'Angka ٢ (2)',right:'Itsnani'},{left:'Angka ٣ (3)',right:'Tsalatsatun'}],'1 = Wahidun, 2 = Itsnani, 3 = Tsalatsatun.','Urutan 1–3 dalam bahasa Arab: Wahidun, Itsnani, Tsalatsatun.'),
+      MATCH(1,'Sedang','🔢','٧ - ٨ - ٩','Jodohkan Angka Arab 7–9','Pasangkan angka 7, 8, dan 9 dengan bahasa Arabnya yang benar!',
+        [{left:'Angka ٧ (7)',right:'Sab\'atun'},{left:'Angka ٨ (8)',right:'Tsamaniyatun'},{left:'Angka ٩ (9)',right:'Tis\'atun'}],'7 = Sab\'atun, 8 = Tsamaniyatun, 9 = Tis\'atun.','7 (Sab\'atun), 8 (Tsamaniyatun), 9 (Tis\'atun).'),
+      MATCH(1,'Sedang','🔠','ت - ث - ن','Jodohkan Titik Huruf Hijaiyah','Pasangkan huruf hijaiyah di kiri dengan jumlah titiknya!',
+        [{left:'Huruf Nun',right:'1 titik di atas'},{left:'Huruf Ta',right:'2 titik di atas'},{left:'Huruf Tsa',right:'3 titik di atas'}],'Perhatikan titik di atas mangkuk huruf.','Nun bertitik 1, Ta bertitik 2, dan Tsa bertitik 3 di atas.'),
+
+      // ==================== MATERI 2: RUKUN IMAN & RUKUN ISLAM (20 SOAL) ====================
+      MC(2,'Mudah','🕋','٥','Lima pilar agama Islam','Ada berapakah jumlah Rukun Islam yang wajib diketahui umat Muslim?',
+        [{i:'3️⃣',t:'3 Perkara'},{i:'5️⃣',t:'5 Perkara'},{i:'6️⃣',t:'6 Perkara'},{i:'🔟',t:'10 Perkara'}],1,'Sama dengan jumlah jari di satu tangan kita.','Rukun Islam ada 5: Syahadat, Sholat, Zakat, Puasa, dan Haji.'),
+      MC(2,'Mudah','💖','٦','Enam pilar keyakinan hati','Rukun Iman berjumlah berapa perkara?',
+        [{i:'4️⃣',t:'4 Perkara'},{i:'5️⃣',t:'5 Perkara'},{i:'6️⃣',t:'6 Perkara'},{i:'7️⃣',t:'7 Perkara'}],2,'Iman kepada Allah, Malaikat, Kitab, Rasul, Hari Akhir, Qada & Qadar.','Rukun Iman berjumlah 6 perkara.'),
+      MC(2,'Mudah','☝️','الشَّهَادَتَانِ','Rukun Islam pertama','Rukun Islam yang pertama adalah mengucapkan dua kalimat...',
+        [{i:'☝️',t:'Syahadat'},{i:'🤲',t:'Istighfar'},{i:'🕌',t:'Takbir'},{i:'📿',t:'Tahlil'}],0,'Persaksian tentang keesaan Allah dan kerasulan Nabi Muhammad SAW.','Rukun Islam pertama adalah membaca dua kalimat Syahadat.'),
+      MC(2,'Mudah','🌟','اَلْإِيمَانُ بِاللّٰهِ','Rukun Iman pertama','Rukun Iman yang pertama adalah iman kepada...',
+        [{i:'👼',t:'Malaikat Allah'},{i:'☝️',t:'Allah SWT'},{i:'📖',t:'Kitab-Kitab Allah'},{i:'🌍',t:'Hari Kiamat'}],1,'Tuhan Pencipta seluruh alam semesta.','Rukun Iman pertama adalah iman kepada Allah SWT.'),
+      MC(2,'Mudah','🕋','اَلْحَجُّ','Rukun Islam kelima','Rukun Islam yang kelima adalah menunaikan ibadah Haji ke Baitullah bagi yang...',
+        [{i:'💪',t:'Mampu (fisik & biaya)'},{i:'😴',t:'Suka tidur'},{i:'🎮',t:'Punya banyak mainan'},{i:'🏃',t:'Cepat berlari'}],0,'Diwajibkan sekali seumur hidup bagi yang mampu.','Ibadah Haji wajib bagi Muslim yang mampu secara fisik, biaya, dan keamanan.'),
+      MC(2,'Sedang','📚','٤ كُتُبٍ','Rukun Iman ke-3','Kitab suci yang diturunkan Allah kepada Nabi Muhammad SAW sebagai penyempurna kitab sebelumnya adalah...',
+        [{i:'📖',t:'Al-Qur\'an'},{i:'📜',t:'Taurat'},{i:'🎶',t:'Zabur'},{i:'✨',t:'Injil'}],0,'Kitab suci umat Islam yang terdiri dari 30 Juz.','Al-Qur\'an diturunkan kepada Nabi Muhammad SAW.'),
+      MULTI(2,'Mudah','🕋','أَرْكَانُ الْإِسْلَامِ','Pilih pilar Rukun Islam','Manakah di bawah ini yang termasuk dalam Rukun Islam? (Pilih 3 jawaban)',
+        [{i:'🕌',t:'Mendirikan Sholat'},{i:'🌾',t:'Membayar Zakat'},{i:'🌙',t:'Berpuasa Ramadhan'},{i:'🕌',t:'Takbir'}],[0,1,2],'Pilih 3 ibadah wajib dalam Rukun Islam.','Sholat, Zakat, dan Puasa Ramadhan adalah bagian dari 5 Rukun Islam.'),
+      MULTI(2,'Sedang','💖','أَرْكَانُ الْإِيمَانِ','Pilih pilar Rukun Iman','Manakah yang termasuk dalam 6 Rukun Iman? (Pilih 3 jawaban)',
+        [{i:'👼',t:'Iman kepada Malaikat'},{i:'📖',t:'Iman kepada Kitab Allah'},{i:'🌍',t:'Iman kepada Hari Kiamat'},{i:'🤲',t:'Iman kepada Istighfar'}],[0,1,2],'Keyakinan hati seorang Mukmin.','Iman kepada Malaikat, Kitab, dan Hari Kiamat termasuk Rukun Iman.'),
+      MULTI(2,'Sedang','📜','الْكُتُبُ السَّمَاوِيَّةُ','Kitab-kitab Allah SWT','Manakah yang merupakan nama-nama kitab suci Allah yang wajib diimani? (Pilih 3 jawaban)',
+        [{i:'📜',t:'Taurat'},{i:'🎶',t:'Zabur'},{i:'📖',t:'Al-Qur\'an'},{i:'📰',t:'Koran Harian'}],[0,1,2],'Ada 4 kitab suci utama: Taurat, Zabur, Injil, Al-Qur\'an.','Taurat, Zabur, dan Al-Qur\'an adalah kitab suci dari Allah SWT.'),
+      MULTI(2,'Sedang','☝️','الشَّهَادَتَانِ','Dua bagian Syahadat','Dua kalimat Syahadat terdiri dari syahadat Tauhid dan syahadat Rasul, yaitu bersaksi bahwa... (Pilih 2 jawaban)',
+        [{i:'☝️',t:'Tiada Tuhan selain Allah'},{i:'🕌',t:'Nabi Muhammad adalah utusan Allah'},{i:'👑',t:'Firaun adalah raja baik'},{i:'🌍',t:'Bumi tidak punya pencipta'}],[0,1],'Asyhadu alla ilaha illallah wa asyhadu anna Muhammadar rasulullah.','Dua kalimat syahadat berisi persaksian kepada Allah dan Rasul-Nya.'),
+      TF(2,'Mudah','🕌','الصَّلَاةُ','Rukun Islam kedua','Mendirikan sholat fardhu 5 waktu merupakan Rukun Islam yang kedua.',true,'Urutan: 1. Syahadat, 2. Sholat.','Benar! Sholat adalah Rukun Islam kedua dan tiang agama.'),
+      TF(2,'Mudah','🌾','الزَّكَاةُ','Rukun Islam ketiga','Membayar zakat hanya dilakukan oleh orang yang tidak memiliki harta sama sekali.',false,'Zakat dikeluarkan oleh orang yang hartanya mencapai syarat untuk membantu fakir miskin.','Salah! Zakat dikeluarkan oleh Muslim yang mampu untuk menyucikan harta dan membantu yang membutuhkan.'),
+      TF(2,'Sedang','📜','الْقَدَرُ','Rukun Iman keenam','Rukun Iman yang keenam adalah beriman kepada Qada dan Qadar (takdir ketetapan Allah).',true,'Urutan ke-6 dari Rukun Iman.','Benar! Iman kepada Qada dan Qadar adalah Rukun Iman ke-6.'),
+      TF(2,'Sedang','📖','الْإِنْجِيلُ','Kitab suci Nabi Isa AS','Kitab suci Injil diturunkan oleh Allah SWT kepada Nabi Musa AS.',false,'Nabi Musa AS menerima kitab Taurat, sedangkan Injil untuk Nabi Isa AS.','Salah! Kitab Injil diturunkan kepada Nabi Isa AS.'),
+      SHORT(2,'Mudah','☝️','الشَّهَادَةُ','Rukun Islam ke-1','Rukun Islam yang pertama adalah membaca dua kalimat...',['syahadat','sahadat'],'Syahadat','Asyhadu alla ilaha illallah...','Rukun Islam pertama adalah Syahadat.'),
+      SHORT(2,'Mudah','🌙','رَمَضَانُ','Rukun Islam ke-4','Rukun Islam yang keempat adalah berpuasa pada bulan suci...',['ramadhan','ramadan'],'Ramadhan','Bulan ke-9 kalender Hijriyah.','Rukun Islam keempat adalah puasa di bulan Ramadhan.'),
+      SHORT(2,'Sedang','🎶','الزَّبُورُ','Kitab Nabi Daud AS','Kitab suci yang diturunkan Allah kepada Nabi Daud AS bernama kitab...',['zabur'],'Zabur','Dimulai dengan huruf Z.','Kitab Zabur diturunkan kepada Nabi Daud AS.'),
+      MATCH(2,'Mudah','🕋','١ - ٢ - ٣','Jodohkan Urutan Rukun Islam','Pasangkan urutan Rukun Islam di kiri dengan ibadahnya di kanan!',
+        [{left:'Rukun Islam ke-1',right:'Mengucap Syahadat'},{left:'Rukun Islam ke-2',right:'Mendirikan Sholat'},{left:'Rukun Islam ke-3',right:'Membayar Zakat'}],'1. Syahadat, 2. Sholat, 3. Zakat.','Urutan tiga Rukun Islam pertama adalah Syahadat, Sholat, dan Zakat.'),
+      MATCH(2,'Sedang','📚','٤ كُتُبٍ','Jodohkan Kitab Suci & Nabinya','Pasangkan nama kitab suci di kiri dengan Nabi penerimanya!',
+        [{left:'Kitab Taurat',right:'Nabi Musa AS'},{left:'Kitab Injil',right:'Nabi Isa AS'},{left:'Kitab Al-Qur\'an',right:'Nabi Muhammad SAW'}],'Taurat (Musa), Injil (Isa), Al-Qur\'an (Muhammad).','Setiap kitab diturunkan kepada Rasul pilihan Allah.'),
+      MATCH(2,'Sedang','💖','٤ - ٥ - ٦','Jodohkan Rukun Iman 4–6','Pasangkan urutan Rukun Iman ke-4, 5, dan 6 di bawah ini!',
+        [{left:'Rukun Iman ke-4',right:'Iman kepada Rasul'},{left:'Rukun Iman ke-5',right:'Iman kepada Hari Akhir'},{left:'Rukun Iman ke-6',right:'Iman kepada Qada & Qadar'}],'4. Rasul, 5. Hari Akhir, 6. Qada & Qadar.','Urutan akhir Rukun Iman adalah Rasul, Hari Akhir, dan Takdir Allah.'),
+
+      // ==================== MATERI 3: SHOLAT & WUDHU (20 SOAL) ====================
+      MC(3,'Mudah','💧','الْوُضُوءُ','Bersuci sebelum sholat','Sebelum melaksanakan sholat, umat Islam wajib menyucikan diri dari hadats kecil dengan cara...',
+        [{i:'💧',t:'Berwudhu'},{i:'🍽️',t:'Makan kenyang'},{i:'😴',t:'Tidur siang'},{i:'🏃',t:'Berolahraga'}],0,'Menggunakan air yang suci dan menyucikan.','Berwudhu adalah syarat sah sholat untuk menghilangkan hadats kecil.'),
+      MC(3,'Mudah','🕌','٥ صَلَوَاتٍ','Sholat fardhu sehari semalam','Berapakah jumlah sholat wajib dalam sehari semalam?',
+        [{i:'3️⃣',t:'3 Waktu'},{i:'4️⃣',t:'4 Waktu'},{i:'5️⃣',t:'5 Waktu'},{i:'6️⃣',t:'6 Waktu'}],2,'Subuh, Dzuhur, Ashar, Maghrib, dan Isya.','Sholat fardhu wajib dikerjakan 5 waktu dalam sehari semalam.'),
+      MC(3,'Mudah','🌅','صَلَاةُ الصُّبْحِ','Sholat di waktu fajar','Sholat wajib yang dikerjakan pada pagi hari saat fajar terbit sebanyak 2 rakaat adalah...',
+        [{i:'🌅',t:'Sholat Subuh'},{i:'☀️',t:'Sholat Dzuhur'},{i:'🌇',t:'Sholat Maghrib'},{i:'🌙',t:'Sholat Isya'}],0,'Jumlah rakaatnya paling sedikit yaitu 2 rakaat.','Sholat Subuh dikerjakan saat terbit fajar sebanyak 2 rakaat.'),
+      MC(3,'Mudah','🕋','الْقِبْلَةُ','Arah menghadap saat sholat','Saat melaksanakan sholat, umat Islam menghadap ke arah...',
+        [{i:'🕋',t:'Kiblat (Ka\'bah)'},{i:'🌅',t:'Matahari terbit'},{i:'🏔️',t:'Gunung tinggi'},{i:'🌊',t:'Lautan'}],0,'Bangunan suci di Masjidil Haram, Makkah.','Semua umat Islam sholat menghadap ke arah Kiblat (Ka\'bah).'),
+      MC(3,'Sedang','🙇','الرُّكُوعُ','Gerakan membungkuk dalam sholat','Bacaan "Subhana rabbiyal \'adzimi wa bihamdih" dibaca ketika gerakan...',
+        [{i:'🙇',t:'Ruku\''},{i:'🧎',t:'Sujud'},{i:'🧍',t:'I\'tidal'},{i:'👋',t:'Salam'}],0,'Posisi punggung lurus sejajar dan tangan memegang lutut.','Bacaan tasbih tersebut dibaca saat gerakan Ruku\'.'),
+      MC(3,'Sedang','🏜️','التَّيَمُّمُ','Bersuci pengganti wudhu','Jika tidak ada air atau sedang sakit sehingga tidak boleh terkena air, bersuci pengganti wudhu menggunakan debu suci disebut...',
+        [{i:'🏜️',t:'Tayammum'},{i:'🚿',t:'Istinja\''},{i:'🧼',t:'Mandi biasa'},{i:'🧹',t:'Menyapu'}],0,'Mengusap wajah dan kedua tangan dengan debu yang bersih.','Tayammum adalah keringanan bersuci menggunakan debu suci saat ketiadaan air.'),
+      MULTI(3,'Mudah','💦','فُرُوضُ الْوُضُوءِ','Anggota wajib saat wudhu','Manakah di bawah ini yang termasuk anggota tubuh yang WAJIB dibasuh atau diusap saat wudhu? (Pilih 3 jawaban)',
+        [{i:'😊',t:'Membasuh wajah'},{i:'💪',t:'Membasuh kedua tangan sampai siku'},{i:'🦶',t:'Membasuh kedua kaki sampai mata kaki'},{i:'👕',t:'Mencuci baju'}],[0,1,2],'Wajah, tangan sampai siku, kepala, dan kaki sampai mata kaki.','Membasuh wajah, tangan hingga siku, dan kaki hingga mata kaki adalah rukun wudhu.'),
+      MULTI(3,'Sedang','🕌','الصَّلَوَاتُ الْخَمْسُ','Sholat wajib 4 rakaat','Manakah di antara sholat wajib berikut yang berjumlah 4 RAKAAT? (Pilih 3 jawaban)',
+        [{i:'☀️',t:'Sholat Dzuhur'},{i:'🌤️',t:'Sholat Ashar'},{i:'🌙',t:'Sholat Isya'},{i:'🌅',t:'Sholat Subuh'}],[0,1,2],'Subuh 2 rakaat, Maghrib 3 rakaat, sisanya 4 rakaat.','Dzuhur, Ashar, dan Isya masing-masing dikerjakan 4 rakaat.'),
+      MULTI(3,'Sedang','🚫','نَوَاقِضُ الْوُضُوءِ','Hal yang membatalkan wudhu','Manakah perbuatan berikut yang dapat MEMBATALKAN wudhu seseorang? (Pilih 3 jawaban)',
+        [{i:'💨',t:'Buang angin (kentut)'},{i:'🚽',t:'Buang air kecil atau besar'},{i:'😴',t:'Tidur nyenyak hingga hilang kesadaran'},{i:'😊',t:'Tersenyum ramah'}],[0,1,2],'Hal yang keluar dari qubul/dubur dan hilangnya kesadaran membatalkan wudhu.','Buang angin, buang air, dan tidur nyenyak membatalkan wudhu.'),
+      MULTI(3,'Sedang','🧎','أَرْكَانُ الصَّلَاةِ','Gerakan wajib dalam sholat','Manakah di bawah ini yang termasuk gerakan rukun dalam sholat? (Pilih 3 jawaban)',
+        [{i:'🙌',t:'Takbiratul Ihram'},{i:'🙇',t:'Ruku\' dengan tuma\'ninah'},{i:'🧎',t:'Sujud dua kali setiap rakaat'},{i:'🏃',t:'Melompat-lompat'}],[0,1,2],'Gerakan pokok yang harus dilakukan saat sholat.','Takbiratul Ihram, Ruku\', dan Sujud adalah bagian dari rukun sholat.'),
+      TF(3,'Mudah','🌇','صَلَاةُ الْمَغْرِبِ','Jumlah rakaat Maghrib','Sholat wajib Maghrib yang dikerjakan saat matahari terbenam berjumlah 3 rakaat.',true,'Dikerjakan setelah adzan Maghrib berkumandang.','Benar! Sholat Maghrib terdiri dari 3 rakaat.'),
+      TF(3,'Mudah','📣','الْأَذَانُ','Panggilan masuk waktu sholat','Panggilan yang dikumandangkan muadzin sebagai tanda masuknya waktu sholat wajib disebut Adzan.',true,'Setelah adzan, sebelum sholat berjamaah dikumandangkan Iqamah.','Benar! Adzan adalah panggilan tanda masuk waktu sholat.'),
+      TF(3,'Sedang','🔢','١٧ رَكْعَةً','Total rakaat sholat fardhu','Jumlah total rakaat seluruh sholat fardhu dalam sehari semalam adalah 17 rakaat.',true,'Hitung: 2 + 4 + 4 + 3 + 4 = 17.','Benar! Total rakaat sholat wajib sehari semalam adalah 17 rakaat.'),
+      TF(3,'Sedang','🙌','تَكْبِيرَةُ الْإِحْرَامِ','Pembuka sholat','Gerakan mengangkat kedua tangan sambil mengucapkan "Allahu Akbar" di awal sholat disebut Salam.',false,'Salam dilakukan di akhir sholat, sedangkan di awal disebut Takbiratul Ihram.','Salah! Mengucap Allahu Akbar di awal sholat disebut Takbiratul Ihram.'),
+      SHORT(3,'Mudah','💧','الْوُضُوءُ','Bersuci sebelum sholat','Ibadah menyucikan diri dengan air sebelum sholat disebut...',['wudhu','berwudhu','wudu'],'Wudhu','Membasuh wajah, tangan, mengusap kepala, dan membasuh kaki.','Bersuci sebelum sholat disebut Wudhu.'),
+      SHORT(3,'Mudah','🕋','الْقِبْلَةُ','Arah sholat umat Islam','Arah menghadap saat sholat menuju Ka\'bah di Makkah disebut arah...',['kiblat'],'Kiblat','Dimulai dengan huruf K.','Arah menghadap sholat disebut Kiblat.'),
+      SHORT(3,'Sedang','👨‍👩‍👦‍👦','الْجَمَاعَةُ','Sholat bersama-sama','Sholat yang dikerjakan bersama-sama dengan dipimpin oleh seorang imam disebut sholat...',['jamaah','berjamaah','jama\'ah'],'Berjamaah','Pahalanya 27 derajat lebih utama daripada sholat sendirian.','Sholat bersama imam dan makmum disebut sholat berjamaah.'),
+      MATCH(3,'Mudah','⏰','الْأَوْقَاتُ','Jodohkan Sholat & Rakaatnya','Pasangkan nama sholat wajib di kiri dengan jumlah rakaatnya!',
+        [{left:'Sholat Subuh',right:'2 Rakaat'},{left:'Sholat Maghrib',right:'3 Rakaat'},{left:'Sholat Isya',right:'4 Rakaat'}],'Subuh = 2, Maghrib = 3, Isya = 4.','Subuh 2 rakaat, Maghrib 3 rakaat, dan Isya 4 rakaat.'),
+      MATCH(3,'Sedang','🙇','حَرَكَاتُ الصَّلَاةِ','Jodohkan Gerakan & Bacaan Sholat','Pasangkan gerakan sholat di kiri dengan bacaannya yang sesuai!',
+        [{left:'Takbiratul Ihram',right:'Allahu Akbar'},{left:'Ruku\'',right:'Subhana rabbiyal \'adzimi wa bihamdih'},{left:'Sujud',right:'Subhana rabbiyal a\'la wa bihamdih'}],'Perhatikan kata \'Adzimi (Ruku\') dan A\'la (Sujud).','Setiap gerakan sholat memiliki bacaan dzikir dan doa tersendiri.'),
+      MATCH(3,'Sedang','💦','سُنَنُ الْوُضُوءِ','Jodohkan Urutan Wudhu','Pasangkan urutan langkah wudhu berikut dengan tepat!',
+        [{left:'Langkah Awal',right:'Membaca Basmalah & Niat'},{left:'Langkah Tengah',right:'Membasuh Wajah & Tangan'},{left:'Langkah Akhir',right:'Membasuh Kaki & Berdoa'}],'Wudhu dilakukan secara berurutan (tertib).','Wudhu diawali niat, membasuh anggota wajib, dan diakhiri doa setelah wudhu.'),
+
+      // ==================== MATERI 4: PUASA, HARI RAYA & BULAN HIJRIYAH (20 SOAL) ====================
+      MC(4,'Mudah','🌙','رَمَضَانُ','Bulan puasa wajib','Pada bulan apakah umat Islam diwajibkan melaksanakan puasa sebulan penuh?',
+        [{i:'🌙',t:'Bulan Ramadhan'},{i:'🎉',t:'Bulan Syawal'},{i:'1️⃣',t:'Bulan Muharram'},{i:'🕌',t:'Bulan Rajab'}],0,'Bulan ke-9 dalam kalender Hijriyah.','Puasa wajib dilaksanakan pada bulan suci Ramadhan.'),
+      MC(4,'Mudah','🎉','عِيدُ الْفِطْرِ','Hari raya 1 Syawal','Hari raya umat Islam yang dirayakan setelah selesai berpuasa Ramadhan pada tanggal 1 Syawal adalah...',
+        [{i:'🎉',t:'Idul Fitri'},{i:'🐑',t:'Idul Adha'},{i:'📅',t:'Tahun Baru Hijriyah'},{i:'🌟',t:'Isra\' Mi\'raj'}],0,'Hari kemenangan dan saling bermaafan.','Hari Raya Idul Fitri jatuh setiap tanggal 1 Syawal.'),
+      MC(4,'Mudah','🐑','عِيدُ الْأَضْحَى','Hari raya kurban 10 Dzulhijjah','Hari raya umat Islam yang dirayakan dengan menyembelih hewan kurban adalah...',
+        [{i:'🎉',t:'Idul Fitri'},{i:'🐑',t:'Idul Adha'},{i:'📖',t:'Nuzulul Qur\'an'},{i:'🌸',t:'Maulid Nabi'}],1,'Mengingatkan kisah pengorbanan Nabi Ibrahim AS dan Nabi Ismail AS.','Idul Adha dirayakan setiap tanggal 10 Dzulhijjah.'),
+      MC(4,'Mudah','🌅','السَّحُورُ','Makan dini hari sebelum Subuh','Makan dan minum pada waktu dini hari sebelum terbit fajar untuk persiapan berpuasa disebut...',
+        [{i:'🌅',t:'Sahur'},{i:'🌇',t:'Berbuka (Iftar)'},{i:'🕌',t:'Tarawih'},{i:'🌾',t:'Zakat'}],0,'Rasulullah SAW bersabda bahwa di dalam sahur terdapat keberkahan.','Sahur adalah makan dan minum sebelum waktu Subuh sebelum berpuasa.'),
+      MC(4,'Sedang','📅','الْمُحَرَّمُ','Bulan ke-1 kalender Islam','Apakah nama bulan pertama dalam kalender tahun Hijriyah?',
+        [{i:'1️⃣',t:'Muharram'},{i:'🌙',t:'Ramadhan'},{i:'🕋',t:'Dzulhijjah'},{i:'🎉',t:'Syawal'}],0,'Bulan diperingatinya Tahun Baru Islam 1 Muharram.','Muharram adalah bulan pertama dalam kalender Hijriyah.'),
+      MC(4,'Sedang','✨','لَيْلَةُ الْقَدْرِ','Malam lebih baik dari 1.000 bulan','Malam istimewa di sepuluh hari terakhir bulan Ramadhan yang lebih mulia dari seribu bulan adalah...',
+        [{i:'✨',t:'Lailatul Qadar'},{i:'🎉',t:'Malam Takbiran'},{i:'🌕',t:'Bulan Purnama'},{i:'☀️',t:'Siang Arafah'}],0,'Dijelaskan dalam Al-Qur\'an Surat Al-Qadr.','Lailatul Qadar adalah malam kemuliaan di bulan Ramadhan.'),
+      MULTI(4,'Mudah','🌙','عِبَادَاتُ رَمَضَانَ','Amalan istimewa di bulan Ramadhan','Manakah ibadah yang sangat dianjurkan dan identik dengan bulan Ramadhan? (Pilih 3 jawaban)',
+        [{i:'🕌',t:'Sholat Tarawih berjamaah'},{i:'📖',t:'Tadarus membaca Al-Qur\'an'},{i:'🌾',t:'Membayar Zakat Fitrah'},{i:'🍬',t:'Makan permen di siang hari'}],[0,1,2],'Ibadah malam dan berbagi di bulan Ramadhan.','Sholat Tarawih, Tadarus Al-Qur\'an, dan Zakat Fitrah adalah amalan utama di bulan Ramadhan.'),
+      MULTI(4,'Sedang','📅','الْأَشْهُرُ الْحُرُمُ','Nama-nama bulan Hijriyah','Manakah di bawah ini yang termasuk nama bulan dalam kalender Hijriyah? (Pilih 3 jawaban)',
+        [{i:'🌙',t:'Rajab'},{i:'🌟',t:'Sya\'ban'},{i:'🕋',t:'Dzulhijjah'},{i:'📆',t:'Oktober'}],[0,1,2],'Oktober adalah bulan kalender Masehi.','Rajab, Sya\'ban, dan Dzulhijjah adalah nama bulan dalam kalender Hijriyah.'),
+      MULTI(4,'Sedang','🚫','مُفْسِدَاتُ الصَّوْمِ','Hal yang membatalkan puasa','Manakah perbuatan berikut yang MEMBATALKAN puasa jika dilakukan dengan sengaja? (Pilih 2 jawaban)',
+        [{i:'🥤',t:'Minum air dengan sengaja di siang hari'},{i:'🍚',t:'Makan nasi dengan sengaja saat puasa'},{i:'💧',t:'Berwudhu sebelum sholat Dzuhur'},{i:'😴',t:'Tidur siang sebentar'}],[0,1],'Makan dan minum dengan sengaja membatalkan puasa.','Makan atau minum dengan sengaja membatalkan puasa, sedangkan wudhu tidak membatalkan puasa.'),
+      MULTI(4,'Sedang','📅','صِيَامُ السُّنَّةِ','Puasa sunnah yang dianjurkan','Manakah yang termasuk puasa sunnah yang dicontohkan Rasulullah SAW? (Pilih 3 jawaban)',
+        [{i:'📅',t:'Puasa Senin dan Kamis'},{i:'⛰️',t:'Puasa Arafah (9 Dzulhijjah)'},{i:'🎉',t:'Puasa 6 hari di bulan Syawal'},{i:'🚫',t:'Puasa pada Hari Raya Idul Fitri'}],[0,1,2],'Haram hukumnya berpuasa pada Hari Raya Idul Fitri dan Idul Adha.','Puasa Senin-Kamis, Arafah, dan Syawal adalah puasa sunnah yang sangat dianjurkan.'),
+      TF(4,'Mudah','🌅','الْإِفْطَارُ','Waktu berbuka puasa','Waktu berbuka puasa tiba ketika matahari telah terbenam dan berkumandang adzan Maghrib.',true,'Disunnahkan menyegerakan berbuka dengan kurma atau air putih.','Benar! Puasa dimulai dari terbit fajar (Subuh) hingga terbenam matahari (Maghrib).'),
+      TF(4,'Mudah','🔢','١٢ شَهْرًا','Jumlah bulan Hijriyah','Dalam satu tahun kalender Hijriyah terdapat 12 bulan.',true,'Sama jumlahnya dengan 12 bulan dalam setahun.','Benar! Kalender Hijriyah terdiri dari 12 bulan, dimulai Muharram hingga Dzulhijjah.'),
+      TF(4,'Sedang','🚫','يَوْمُ الْعِيدِ','Larangan puasa di hari raya','Umat Islam diharamkan berpuasa pada tanggal 1 Syawal (Idul Fitri) dan 10 Dzulhijjah (Idul Adha).',true,'Hari Raya adalah hari bergembira dan menikmati hidangan.','Benar! Berpuasa pada dua hari raya tersebut hukumnya haram.'),
+      TF(4,'Sedang','😅','النِّسْيَانُ','Lupa makan saat puasa','Jika seseorang makan atau minum saat puasa karena benar-benar LUPA, maka puasanya tetap sah dan boleh dilanjutkan.',true,'Segera hentikan makan/minum begitu teringat bahwa sedang berpuasa.','Benar! Lupa tidak membatalkan puasa karena itu rezeki dari Allah.'),
+      SHORT(4,'Mudah','🕌','التَّرَاوِيحُ','Sholat sunnah malam Ramadhan','Sholat sunnah yang hanya dikerjakan pada malam hari di bulan Ramadhan disebut sholat...',['tarawih','taraweh'],'Tarawih','Dikerjakan setelah sholat Isya di bulan Ramadhan.','Sholat Tarawih dikerjakan pada malam-malam bulan Ramadhan.'),
+      SHORT(4,'Mudah','🌾','فِطْرَةٌ','Zakat menjelang Idul Fitri','Zakat berupa makanan pokok (beras) yang wajib dikeluarkan menjelang Idul Fitri disebut zakat...',['fitrah'],'Fitrah','Besarnya sekitar 2,5 kg atau 3,5 liter beras.','Zakat Fitrah wajib ditunaikan sebelum sholat Idul Fitri.'),
+      SHORT(4,'Sedang','🕋','ذُو الْحِجَّةِ','Bulan ke-12 Hijriyah','Bulan terakhir (ke-12) dalam kalender Hijriyah tempat pelaksanaan ibadah Haji adalah bulan...',['dzulhijjah','zulhijjah','dzulhijah'],'Dzulhijjah','Mengandung kata Hijjah (Haji).','Bulan ke-12 Hijriyah adalah Dzulhijjah.'),
+      MATCH(4,'Mudah','🎉','الْأَعْيَادُ','Jodohkan Hari Raya & Tanggalnya','Pasangkan peringatan hari besar Islam di kiri dengan tanggal Hijriyahnya!',
+        [{left:'Tahun Baru Islam',right:'1 Muharram'},{left:'Hari Raya Idul Fitri',right:'1 Syawal'},{left:'Hari Raya Idul Adha',right:'10 Dzulhijjah'}],'Muharram = bulan 1, Syawal = bulan 10, Dzulhijjah = bulan 12.','1 Muharram (Tahun Baru), 1 Syawal (Idul Fitri), 10 Dzulhijjah (Idul Adha).'),
+      MATCH(4,'Sedang','📅','الشُّهُورُ','Jodohkan Urutan Bulan Hijriyah','Pasangkan bulan Hijriyah di kiri dengan urutannya yang tepat!',
+        [{left:'Bulan ke-1 Hijriyah',right:'Muharram'},{left:'Bulan ke-9 Hijriyah',right:'Ramadhan'},{left:'Bulan ke-10 Hijriyah',right:'Syawal'}],'Ramadhan bulan ke-9, diikuti Syawal bulan ke-10.','Muharram (1), Ramadhan (9), dan Syawal (10).'),
+      MATCH(4,'Sedang','🍽️','أَحْكَامُ الصَّوْمِ','Jodohkan Istilah Puasa','Pasangkan istilah ibadah puasa di kiri dengan artinya di kanan!',
+        [{left:'Sahur',right:'Makan dini hari sebelum Subuh'},{left:'Iftar',right:'Berbuka puasa saat Maghrib'},{left:'Imsak',right:'Pengingat menjelang waktu Subuh'}],'Sahur sebelum Subuh, Iftar saat Maghrib.','Memahami istilah puasa membantu kita beribadah lebih baik.'),
+
+      // ==================== MATERI 5: KISAH NABI MUHAMMAD, IBRAHIM, NUH, MUSA, ISA (20 SOAL) ====================
+      MC(5,'Mudah','🕌','مُحَمَّدٌ ﷺ','Nabi terakhir & penutup para Nabi','Di kota manakah Nabi Muhammad SAW dilahirkan pada tahun Gajah?',
+        [{i:'🕋',t:'Kota Makkah'},{i:'🌴',t:'Kota Madinah'},{i:'🏛️',t:'Kota Yerusalem'},{i:'🏜️',t:'Kota Mesir'}],0,'Kota tempat berdirinya Ka\'bah.','Nabi Muhammad SAW lahir di Kota Makkah pada 12 Rabiul Awal Tahun Gajah.'),
+      MC(5,'Mudah','🚢','نُوحٌ عَلَيْهِ السَّلَامُ','Kisah banjir bandang besar','Nabi yang diperintahkan Allah membuat kapal raksasa untuk menyelamatkan umat yang beriman dari banjir besar adalah...',
+        [{i:'🚢',t:'Nabi Nuh AS'},{i:'🔥',t:'Nabi Ibrahim AS'},{i:'🌊',t:'Nabi Musa AS'},{i:'✨',t:'Nabi Isa AS'}],0,'Berdakwah selama 950 tahun dengan penuh kesabaran.','Nabi Nuh AS membuat bahtera besar atas perintah Allah SWT.'),
+      MC(5,'Mudah','🔥','إِبْرَاهِيمُ عَلَيْهِ السَّلَامُ','Mukjizat api menjadi dingin','Siapakah Nabi yang dibakar oleh Raja Namrud yang zalim, namun Allah menjadikan api itu dingin sehingga beliau selamat?',
+        [{i:'🔥',t:'Nabi Ibrahim AS'},{i:'🚢',t:'Nabi Nuh AS'},{i:'🐋',t:'Nabi Yunus AS'},{i:'👑',t:'Nabi Sulaiman AS'}],0,'Ayah dari Nabi Ismail AS dan Nabi Ishaq AS.','Allah memerintahkan api menjadi dingin dan menyelamatkan Nabi Ibrahim AS.'),
+      MC(5,'Mudah','🌊','مُوسَى عَلَيْهِ السَّلَامُ','Mukjizat tongkat membelah lautan','Nabi yang diberi mukjizat tongkatnya dapat membelah Laut Merah saat dikejar pasukan Raja Fir\'aun adalah...',
+        [{i:'🌊',t:'Nabi Musa AS'},{i:'🔥',t:'Nabi Ibrahim AS'},{i:'🩺',t:'Nabi Isa AS'},{i:'🕌',t:'Nabi Muhammad SAW'}],0,'Diasuh di istana Fir\'aun sejak bayi.','Nabi Musa AS membelah Laut Merah dengan tongkatnya atas izin Allah SWT.'),
+      MC(5,'Sedang','✨','عِيسَى عَلَيْهِ السَّلَامُ','Lahir tanpa ayah dari Ibunda Maryam','Nabi yang lahir tanpa seorang ayah atas kekuasaan Allah dan dapat berbicara saat masih bayi adalah...',
+        [{i:'✨',t:'Nabi Isa AS'},{i:'🌿',t:'Nabi Yahya AS'},{i:'🐑',t:'Nabi Ismail AS'},{i:'🌾',t:'Nabi Yusuf AS'}],0,'Menerima kitab suci Injil.','Nabi Isa AS putra Maryam diberi mukjizat berbicara saat masih dalam buaian.'),
+      MC(5,'Sedang','🕋','إِبْرَاهِيمُ وَإِسْمَاعِيلُ','Pembangun kembali Ka\'bah','Nabi Ibrahim AS bersama putranya membangun kembali fondasi bangunan suci Ka\'bah di Makkah. Siapakah nama putra beliau tersebut?',
+        [{i:'🐑',t:'Nabi Ismail AS'},{i:'🌾',t:'Nabi Yusuf AS'},{i:'👑',t:'Nabi Sulaiman AS'},{i:'🌿',t:'Nabi Yahya AS'}],0,'Dari keturunan beliau lahir Nabi Muhammad SAW.','Nabi Ibrahim AS dan Nabi Ismail AS meninggikan fondasi Ka\'bah.'),
+      MULTI(5,'Sedang','🌟','أُولُو الْعَزْمِ','5 Rasul Ulul Azmi','Siapa sajakah yang termasuk dalam 5 Rasul Ulul Azmi (Rasul dengan keteguhan hati luar biasa)? (Pilih 3 jawaban)',
+        [{i:'🚢',t:'Nabi Nuh AS'},{i:'🔥',t:'Nabi Ibrahim AS'},{i:'🕌',t:'Nabi Muhammad SAW'},{i:'👑',t:'Nabi Sulaiman AS'}],[0,1,2],'5 Rasul Ulul Azmi adalah Nuh, Ibrahim, Musa, Isa, Muhammad.','Nuh, Ibrahim, Musa, Isa, dan Muhammad SAW adalah 5 Rasul Ulul Azmi.'),
+      MULTI(5,'Sedang','🕌','مُعْجِزَاتُ مُحَمَّدٍ ﷺ','Mukjizat Nabi Muhammad SAW','Manakah di bawah ini yang merupakan mukjizat Nabi Muhammad SAW? (Pilih 3 jawaban)',
+        [{i:'📖',t:'Kitab suci Al-Qur\'an'},{i:'🌌',t:'Peristiwa Isra\' Mi\'raj'},{i:'🌕',t:'Terbelahnya bulan atas izin Allah'},{i:'🚢',t:'Membuat kapal di atas bukit'}],[0,1,2],'Membuat kapal adalah mukjizat Nabi Nuh AS.','Al-Qur\'an, Isra\' Mi\'raj, dan terbelahnya bulan adalah mukjizat Nabi Muhammad SAW.'),
+      MULTI(5,'Sedang','🩺','مُعْجِزَاتُ عِيسَى','Mukjizat Nabi Isa AS','Atas izin Allah SWT, mukjizat apa sajakah yang diberikan kepada Nabi Isa AS? (Pilih 3 jawaban)',
+        [{i:'👶',t:'Berbicara sewaktu masih bayi'},{i:'🕊️',t:'Membuat burung dari tanah liat lalu hidup atas izin Allah'},{i:'👁️',t:'Menyembuhkan orang buta sejak lahir'},{i:'🌊',t:'Membelah Laut Merah'}],[0,1,2],'Membelah Laut Merah adalah mukjizat Nabi Musa AS.','Nabi Isa AS diberi mukjizat berbicara saat bayi, menghidupkan burung tanah liat, dan menyembuhkan penyakit atas izin Allah.'),
+      MULTI(5,'Sedang','👨‍👩‍👦','أُسْرَةُ النَّبِيِّ ﷺ','Keluarga Nabi Muhammad SAW','Siapakah nama ayah, ibu, dan kakek dari Nabi Muhammad SAW? (Pilih 3 jawaban)',
+        [{i:'👨',t:'Abdullah (Ayah)'},{i:'👩',t:'Aminah (Ibu)'},{i:'👴',t:'Abdul Muthalib (Kakek)'},{i:'👑',t:'Raja Namrud'}],[0,1,2],'Ayah beliau wafat saat Nabi masih dalam kandungan.','Ayah Nabi bernama Abdullah, ibunya Aminah, dan kakeknya Abdul Muthalib.'),
+      TF(5,'Mudah','💎','الْأَمِينُ','Gelar Nabi Muhammad SAW','Sejak muda, Nabi Muhammad SAW mendapat gelar "Al-Amin" dari penduduk Makkah karena kejujuran dan sifat dapat dipercaya.',true,'Al-Amin artinya orang yang terpercaya.','Benar! Kejujuran Nabi Muhammad SAW membuatnya dijuluki Al-Amin.'),
+      TF(5,'Mudah','💧','زَمْزَمُ','Mata air di dekat Ka\'bah','Mata air Zamzam muncul pertama kali di dekat kaki bayi Nabi Ismail AS saat ibunda Siti Hajar berlari mencari air antara bukit Shafa dan Marwah.',true,'Ibadah berlari kecil antara Shafa dan Marwah disebut Sa\'i.','Benar! Sumur Zamzam adalah berkah dari Allah untuk Siti Hajar dan Nabi Ismail AS.'),
+      TF(5,'Sedang','🌊','فِرْعَوْنُ','Raja sombong zaman Nabi Musa AS','Raja Fir\'aun yang mengejar Nabi Musa AS akhirnya selamat dan menjadi raja yang baik hati.',false,'Fir\'aun dan pasukannya tenggelam di Laut Merah karena kesombongannya.','Salah! Fir\'aun tenggelam di Laut Merah saat mengejar Nabi Musa AS dan Bani Israil.'),
+      TF(5,'Sedang','🐋','يُونُسُ','Kisah ikan paus besar','Nabi yang ditelan ikan paus besar di lautan adalah Nabi Ibrahim AS.',false,'Nabi yang ditelan ikan paus adalah Nabi Yunus AS.','Salah! Nabi Ibrahim AS diuji dibakar api, sedangkan Nabi Yunus AS ditelan ikan besar.'),
+      SHORT(5,'Mudah','💎','الْأَمِينُ','Gelar kejujuran Nabi SAW','Gelar yang diberikan penduduk Makkah kepada Nabi Muhammad SAW karena sangat jujur adalah Al-...',['amin','amiin'],'Amin','Artinya dapat dipercaya.','Nabi Muhammad SAW dijuluki Al-Amin.'),
+      SHORT(5,'Mudah','👩','مَرْيَمُ','Ibunda Nabi Isa AS','Siapakah nama ibunda Nabi Isa AS yang sangat suci dan taat beribadah?',['maryam','mariam'],'Maryam','Namanya menjadi nama surat ke-19 dalam Al-Qur\'an.','Ibunda Nabi Isa AS bernama Siti Maryam.'),
+      SHORT(5,'Sedang','⛰️','حِرَاءٌ','Tempat turun wahyu pertama','Nama gua tempat Nabi Muhammad SAW menerima wahyu pertama (Surat Al-\'Alaq 1-5) adalah Gua...',['hira','hiro','hira\''],'Hira','Terletak di Jabal Nur, Makkah.','Wahyu pertama turun di Gua Hira melalui Malaikat Jibril.'),
+      MATCH(5,'Mudah','🌟','الْمُعْجِزَاتُ','Jodohkan Nabi & Mukjizatnya','Pasangkan nama Nabi di kiri dengan mukjizatnya yang tepat di kanan!',
+        [{left:'Nabi Nuh AS',right:'Bahtera besar saat banjir bandang'},{left:'Nabi Ibrahim AS',right:'Selamat dari kobaran api'},{left:'Nabi Musa AS',right:'Tongkat membelah Laut Merah'}],'Cocokkan kisah tiap Rasul Ulul Azmi.','Setiap Rasul diberi mukjizat oleh Allah sebagai bukti kenabian.'),
+      MATCH(5,'Sedang','📚','الْكُتُبُ','Jodohkan Nabi & Kitabnya','Pasangkan ketiga Rasul Ulul Azmi ini dengan kitab suci yang diterimanya!',
+        [{left:'Nabi Musa AS',right:'Kitab Taurat'},{left:'Nabi Isa AS',right:'Kitab Injil'},{left:'Nabi Muhammad SAW',right:'Kitab Al-Qur\'an'}],'Taurat, Injil, dan Al-Qur\'an.','Musa (Taurat), Isa (Injil), dan Muhammad SAW (Al-Qur\'an).'),
+      MATCH(5,'Sedang','👑','الْأَعْدَاءُ','Jodohkan Nabi & Raja Zalim Zamannya','Pasangkan nama Nabi dengan penguasa zalim yang dihadapinya!',
+        [{left:'Nabi Ibrahim AS',right:'Raja Namrud'},{left:'Nabi Musa AS',right:'Raja Fir\'aun'},{left:'Nabi Muhammad SAW',right:'Abu Jahal & Abu Lahab'}],'Namrud membakar Ibrahim, Fir\'aun mengejar Musa.','Para Nabi selalu sabar menghadapi penentangan penguasa yang zalim.'),
+
+      // ==================== MATERI 6: MENGENAL 25 NABI & RASUL ALLAH (20 SOAL) ====================
+      MC(6,'Mudah','🌍','آدَمُ عَلَيْهِ السَّلَامُ','Manusia & Nabi pertama','Siapakah manusia pertama sekaligus Nabi pertama yang diciptakan oleh Allah SWT?',
+        [{i:'🌿',t:'Nabi Adam AS'},{i:'✍️',t:'Nabi Idris AS'},{i:'🚢',t:'Nabi Nuh AS'},{i:'🕌',t:'Nabi Muhammad SAW'}],0,'Tinggal di surga bersama Siti Hawa sebelum turun ke bumi.','Nabi Adam AS adalah manusia dan Nabi pertama.'),
+      MC(6,'Mudah','🔢','٢٥ نَبِيًّا','Jumlah utusan wajib diketahui','Berapakah jumlah Nabi dan Rasul yang wajib diketahui namanya oleh setiap Muslim?',
+        [{i:'1️⃣',t:'10 Nabi & Rasul'},{i:'2️⃣',t:'25 Nabi & Rasul'},{i:'5️⃣',t:'50 Nabi & Rasul'},{i:'9️⃣',t:'99 Nabi & Rasul'}],1,'Dimulai dari Nabi Adam AS hingga Nabi Muhammad SAW.','Ada 25 Nabi dan Rasul yang wajib kita imani dan ketahui namanya.'),
+      MC(6,'Sedang','🐜','سُلَيْمَانُ عَلَيْهِ السَّلَامُ','Raja bijak paham bahasa hewan','Nabi yang dianugerahi kerajaan besar dan memahami bahasa semut serta burung Hud-hud adalah...',
+        [{i:'👑',t:'Nabi Sulaiman AS'},{i:'🌾',t:'Nabi Yusuf AS'},{i:'🩺',t:'Nabi Ayub AS'},{i:'🐋',t:'Nabi Yunus AS'}],0,'Putra dari Nabi Daud AS.','Nabi Sulaiman AS diberi mukjizat mengerti bahasa hewan dan menundukkan angin.'),
+      MC(6,'Sedang','🌾','يُوسُفُ عَلَيْهِ السَّلَامُ','Pandai menafsirkan mimpi','Nabi yang dimasukkan ke sumur oleh saudara-saudaranya namun kelak menjadi menteri di Mesir dan memaafkan mereka adalah...',
+        [{i:'🌾',t:'Nabi Yusuf AS'},{i:'🐑',t:'Nabi Ya\'qub AS'},{i:'🐪',t:'Nabi Shaleh AS'},{i:'⚖️',t:'Nabi Syu\'aib AS'}],0,'Putra kesayangan Nabi Ya\'qub AS.','Nabi Yusuf AS terkenal tampan, sabar, dan pandai menafsirkan mimpi.'),
+      MC(6,'Sedang','🩺','أَيُّوبُ عَلَيْهِ السَّلَامُ','Teladan kesabaran tertinggi','Nabi yang diuji dengan kehilangan harta, anak, dan penyakit kulit bertahun-tahun namun tetap bersyukur dan sabar adalah...',
+        [{i:'🤲',t:'Nabi Ayub AS'},{i:'🛡️',t:'Nabi Daud AS'},{i:'🌪️',t:'Nabi Hud AS'},{i:'🏛️',t:'Nabi Luth AS'}],0,'Sembuh setelah menghentakkan kaki ke tanah hingga memancar air sejuk.','Nabi Ayub AS adalah teladan utama dalam kesabaran menghadapi ujian.'),
+      MC(6,'Sedang','🐪','صَالِحٌ عَلَيْهِ السَّلَامُ','Mukjizat unta dari batu besar','Nabi yang diutus kepada kaum Tsamud dengan mukjizat seekor unta betina keluar dari celah batu besar adalah...',
+        [{i:'🐪',t:'Nabi Shaleh AS'},{i:'🌪️',t:'Nabi Hud AS'},{i:'🐋',t:'Nabi Yunus AS'},{i:'✍️',t:'Nabi Idris AS'}],0,'Kaum Tsamud mengingkari larangan untuk tidak mengganggu unta tersebut.','Nabi Shaleh AS diutus kepada kaum Tsamud.'),
+      MULTI(6,'Sedang','💎','صِفَاتُ الرُّسُلِ','4 Sifat Wajib bagi Rasul','Manakah di bawah ini yang termasuk 4 Sifat Wajib bagi setiap Rasul Allah? (Pilih 3 jawaban)',
+        [{i:'🗣️',t:'Shiddiq (Jujur)'},{i:'🤝',t:'Amanah (Dapat dipercaya)'},{i:'🧠',t:'Fathanah (Cerdas)'},{i:'🤥',t:'Kadzib (Berdusta)'}],[0,1,2],'Empat sifat wajib Rasul: Shiddiq, Amanah, Tabligh, Fathanah.','Shiddiq, Amanah, Tabligh, dan Fathanah adalah 4 sifat mulia yang pasti dimiliki Rasul.'),
+      MULTI(6,'Sedang','👨‍👦‍👦','نَسَبُ إِبْرَاهِيمَ','Keturunan Nabi Ibrahim AS','Siapa sajakah keturunan langsung Nabi Ibrahim AS yang juga menjadi Nabi dan Rasul? (Pilih 3 jawaban)',
+        [{i:'🐑',t:'Nabi Ismail AS (Putra)'},{i:'🌟',t:'Nabi Ishaq AS (Putra)'},{i:'🌾',t:'Nabi Ya\'qub AS (Cucu)'},{i:'🌿',t:'Nabi Adam AS'}],[0,1,2],'Nabi Adam AS adalah manusia pertama jauh sebelum Nabi Ibrahim AS.','Ismail, Ishaq, dan Ya\'qub adalah keturunan Nabi Ibrahim AS yang menjadi Nabi.'),
+      MULTI(6,'Sulit','📜','أَنْبِيَاءُ اللّٰهِ','Kelompok Nama 25 Nabi','Manakah di bawah ini yang termasuk dalam daftar 25 Nabi dan Rasul? (Pilih 3 jawaban)',
+        [{i:'✍️',t:'Nabi Idris AS'},{i:'🌿',t:'Nabi Zulkifli AS'},{i:'✨',t:'Nabi Ilyasa AS'},{i:'👑',t:'Raja Jalut'}],[0,1,2],'Jalut adalah panglima musuh yang dikalahkan Nabi Daud AS.','Idris, Zulkifli, dan Ilyasa termasuk dalam 25 Nabi dan Rasul.'),
+      MULTI(6,'Sulit','🛡️','دَاوُدُ عَلَيْهِ السَّلَامُ','Keistimewaan Nabi Daud AS','Apa sajakah keistimewaan dan mukjizat yang diberikan Allah kepada Nabi Daud AS? (Pilih 3 jawaban)',
+        [{i:'🎶',t:'Suara yang sangat merdu saat bertasbih'},{i:'🛡️',t:'Dapat melunakkan besi dengan tangan kosong'},{i:'📖',t:'Menerima Kitab Zabur'},{i:'🐋',t:'Hidup di dalam perut ikan paus'}],[0,1,2],'Hidup di perut ikan paus adalah kisah Nabi Yunus AS.','Nabi Daud AS menerima Zabur, bersuara merdu, dan dapat melunakkan besi.'),
+      TF(6,'Mudah','✍️','إِدْرِيسُ','Nabi kedua setelah Adam','Nabi Idris AS adalah nabi kedua setelah Nabi Adam AS yang dikenal sangat rajin belajar menulis dan menjahit.',true,'Urutan awal: 1. Adam AS, 2. Idris AS, 3. Nuh AS.','Benar! Nabi Idris AS adalah manusia pertama yang pandai menulis dengan pena.'),
+      TF(6,'Sedang','⚖️','شُعَيْبٌ','Nabi kaum Madyan','Nabi Syu\'aib AS diutus kepada penduduk Madyan yang suka berbuat curang mengurangi timbangan saat berdagang.',true,'Beliau juga merupakan mertua dari Nabi Musa AS.','Benar! Nabi Syu\'aib AS mengingatkan kaumnya agar jujur dalam menimbang.'),
+      TF(6,'Sedang','🌿','زَكَرِيَّا وَيَحْيَى','Ayah dan Anak yang menjadi Nabi','Nabi Zakaria AS adalah ayah dari Nabi Yahya AS yang dikaruniai putra di usia yang sudah sangat tua.',true,'Nabi Zakaria AS berdoa memohon keturunan yang saleh kepada Allah.','Benar! Nabi Yahya AS adalah putra Nabi Zakaria AS.'),
+      TF(6,'Sulit','🏛️','لُوطٌ','Nabi kaum Sodom','Nabi Luth AS adalah paman dari Nabi Muhammad SAW yang tinggal di kota Madinah.',false,'Nabi Luth AS adalah keponakan Nabi Ibrahim AS yang diutus ke negeri Sodom.','Salah! Nabi Luth AS hidup di zaman Nabi Ibrahim AS.'),
+      SHORT(6,'Mudah','🌿','آدَمُ','Manusia pertama','Manusia pertama dan Nabi pertama yang diciptakan Allah adalah Nabi...',['adam'],'Adam','Pasangannya bernama Siti Hawa.','Nabi pertama adalah Nabi Adam AS.'),
+      SHORT(6,'Sedang','🐋','يُونُسُ','Nabi di perut ikan','Nabi yang berdoa di dalam perut ikan besar di lautan adalah Nabi...',['yunus'],'Yunus','La ilaha illa anta subhanaka inni kuntu minadz-dzalimin.','Nabi Yunus AS diselamatkan Allah dari perut ikan paus.'),
+      SHORT(6,'Sulit','📢','تَبْلِيغٌ','Sifat wajib Rasul','Sifat wajib Rasul yang berarti "menyampaikan wahyu dari Allah" adalah...',['tabligh','tablig'],'Tabligh','Shiddiq, Amanah, ..., Fathanah.','Tabligh artinya menyampaikan wahyu.'),
+      MATCH(6,'Sedang','📜','١ - ٢ - ٣','Jodohkan Urutan Awal 25 Nabi','Pasangkan urutan 3 Nabi pertama di kiri dengan namanya yang benar!',
+        [{left:'Nabi ke-1',right:'Nabi Adam AS'},{left:'Nabi ke-2',right:'Nabi Idris AS'},{left:'Nabi ke-3',right:'Nabi Nuh AS'}],'Adam -> Idris -> Nuh.','Tiga Nabi pertama adalah Adam AS, Idris AS, dan Nuh AS.'),
+      MATCH(6,'Sedang','🌟','الْقِصَصُ','Jodohkan Nabi & Keistimewaannya','Pasangkan nama Nabi di kiri dengan kisah istimewanya!',
+        [{left:'Nabi Yusuf AS',right:'Pandai menafsirkan mimpi'},{left:'Nabi Sulaiman AS',right:'Mengerti bahasa hewan & semut'},{left:'Nabi Ayub AS',right:'Sangat sabar diuji penyakit'}],'Cocokkan tiap Nabi dengan kisahnya.','Kisah para Nabi penuh hikmah dan teladan akhlak.'),
+      MATCH(6,'Sulit','💎','صِفَاتُ الرُّسُلِ','Jodohkan Sifat Wajib Rasul','Pasangkan sifat wajib Rasul di kiri dengan artinya di kanan!',
+        [{left:'Shiddiq',right:'Selalu jujur dan benar'},{left:'Amanah',right:'Dapat dipercaya'},{left:'Fathanah',right:'Cerdas dan bijaksana'}],'Shiddiq = jujur, Amanah = terpercaya, Fathanah = cerdas.','Setiap Rasul pasti bersifat Shiddiq, Amanah, Tabligh, dan Fathanah.'),
+
+      // ==================== MATERI 7: 10 NAMA MALAIKAT & TUGASNYA (20 SOAL) ====================
+      MC(7,'Mudah','👼','١٠ مَلَائِكَةٍ','Rukun Iman ke-2','Ada berapakah jumlah malaikat Allah yang wajib diketahui nama dan tugasnya oleh umat Islam?',
+        [{i:'5️⃣',t:'5 Malaikat'},{i:'1️⃣',t:'10 Malaikat'},{i:'2️⃣',t:'25 Malaikat'},{i:'9️⃣',t:'99 Malaikat'}],1,'Dimulai dari Malaikat Jibril hingga Malaikat Ridwan.','Ada 10 malaikat yang wajib kita ketahui nama dan tugasnya.'),
+      MC(7,'Mudah','📖','جِبْرِيلُ','Pemimpin para malaikat','Siapakah nama malaikat yang bertugas menyampaikan wahyu dari Allah kepada para Nabi dan Rasul?',
+        [{i:'📖',t:'Malaikat Jibril'},{i:'🌧️',t:'Malaikat Mikail'},{i:'🎺',t:'Malaikat Israfil'},{i:'💀',t:'Malaikat Izrail'}],0,'Malaikat yang menyampaikan Al-Qur\'an kepada Nabi Muhammad SAW.','Malaikat Jibril bertugas menyampaikan wahyu.'),
+      MC(7,'Mudah','🌧️','مِيكَائِيلُ','Pembagi rezeki & hujan','Malaikat yang bertugas menurunkan hujan, menumbuhkan tanaman, dan membagikan rezeki adalah...',
+        [{i:'🌧️',t:'Malaikat Mikail'},{i:'📖',t:'Malaikat Jibril'},{i:'🌺',t:'Malaikat Ridwan'},{i:'🔥',t:'Malaikat Malik'}],0,'Malaikat kedua setelah Jibril.','Malaikat Mikail bertugas mengatur hujan dan membagikan rezeki.'),
+      MC(7,'Sedang','🎺','إِسْرَافِيلُ','Peniup sangkakala kiamat','Siapakah nama malaikat yang bertugas meniup terompet sangkakala pada hari kiamat?',
+        [{i:'🎺',t:'Malaikat Israfil'},{i:'💀',t:'Malaikat Izrail'},{i:'📝',t:'Malaikat Raqib'},{i:'❓',t:'Malaikat Munkar'}],0,'Tiupan pertama menghancurkan alam, tiupan kedua membangkitkan manusia.','Malaikat Israfil bertugas meniup sangkakala pada hari kiamat.'),
+      MC(7,'Sedang','⏳','عِزْرَائِيلُ','Malaikat pencabut nyawa','Malaikat yang bertugas mencabut nyawa seluruh makhluk hidup apabila telah tiba ajalnya adalah...',
+        [{i:'⏳',t:'Malaikat Izrail'},{i:'🎺',t:'Malaikat Israfil'},{i:'🌧️',t:'Malaikat Mikail'},{i:'🌺',t:'Malaikat Ridwan'}],0,'Setiap yang bernyawa pasti akan merasakan mati.','Malaikat Izrail bertugas mencabut nyawa atas perintah Allah SWT.'),
+      MC(7,'Sedang','🌺','رِضْوَانُ','Penjaga pintu Surga','Siapakah nama malaikat yang bertugas menjaga pintu Surga dan menyambut penghuninya dengan ramah?',
+        [{i:'🌺',t:'Malaikat Ridwan'},{i:'🔥',t:'Malaikat Malik'},{i:'📝',t:'Malaikat Atid'},{i:'❓',t:'Malaikat Nakir'}],0,'Namanya berarti keridhaan Allah.','Malaikat Ridwan adalah penjaga pintu Surga.'),
+      MULTI(7,'Sedang','📝','رَقِيبٌ وَعَتِيدٌ','Malaikat pencatat amal manusia','Siapa sajakah dua malaikat yang selalu mendampingi manusia untuk mencatat amal baik dan amal buruk? (Pilih 2 jawaban)',
+        [{i:'✅',t:'Malaikat Raqib (pencatat amal baik)'},{i:'⚠️',t:'Malaikat Atid (pencatat amal buruk)'},{i:'🎺',t:'Malaikat Israfil'},{i:'🌧️',t:'Malaikat Mikail'}],[0,1],'Raqib di sebelah kanan, Atid di sebelah kiri.','Malaikat Raqib dan Atid bertugas mencatat setiap amal perbuatan manusia.'),
+      MULTI(7,'Sedang','🪦','مُنْكَرٌ وَنَكِيرٌ','Malaikat penanya di alam kubur','Siapakah dua malaikat yang bertugas menanyai manusia di dalam alam kubur? (Pilih 2 jawaban)',
+        [{i:'❓',t:'Malaikat Munkar'},{i:'❓',t:'Malaikat Nakir'},{i:'🌺',t:'Malaikat Ridwan'},{i:'📖',t:'Malaikat Jibril'}],[0,1],'Menanyakan tentang Tuhan, Agama, dan Nabi kita.','Malaikat Munkar dan Nakir bertugas mengajukan pertanyaan di alam kubur.'),
+      MULTI(7,'Sedang','✨','خَصَائِصُ الْمَلَائِكَةِ','Sifat-sifat Malaikat Allah','Manakah pernyataan yang BENAR mengenai sifat malaikat Allah? (Pilih 3 jawaban)',
+        [{i:'💡',t:'Diciptakan Allah dari cahaya (Nur)'},{i:'🙌',t:'Selalu taat dan tidak pernah membangkang perintah Allah'},{i:'🍽️',t:'Tidak makan, tidak minum, dan tidak tidur'},{i:'😈',t:'Suka berbuat dosa'}],[0,1,2],'Malaikat adalah makhluk suci yang selalu bertasbih.','Malaikat diciptakan dari cahaya, selalu patuh pada Allah, dan tidak makan/minum.'),
+      MULTI(7,'Sulit','🚪','مَالِكٌ وَرِضْوَانُ','Penjaga pintu akhirat','Manakah pasangan malaikat yang bertugas menjaga pintu Surga dan pintu Neraka? (Pilih 2 jawaban)',
+        [{i:'🌺',t:'Malaikat Ridwan'},{i:'🔥',t:'Malaikat Malik'},{i:'📖',t:'Malaikat Jibril'},{i:'⏳',t:'Malaikat Izrail'}],[0,1],'Ridwan di Surga, Malik di Neraka.','Malaikat Ridwan menjaga Surga dan Malaikat Malik menjaga Neraka.'),
+      TF(7,'Mudah','💡','النُّورُ','Asal penciptaan Malaikat','Malaikat diciptakan oleh Allah SWT dari cahaya (Nur).',true,'Manusia dari tanah, jin dari api, malaikat dari cahaya.','Benar! Malaikat diciptakan dari cahaya.'),
+      TF(7,'Mudah','📝','رَقِيبٌ','Pencatat amal kebaikan','Malaikat Raqib bertugas mencatat setiap amal kebaikan yang kita lakukan.',true,'Bahkan sekecil apa pun kebaikan kita akan dicatat.','Benar! Malaikat Raqib mencatat seluruh amal baik manusia.'),
+      TF(7,'Sedang','🔥','مَالِكٌ','Penjaga pintu Neraka','Malaikat Malik adalah malaikat penjaga pintu Surga yang wajahnya selalu tersenyum.',false,'Malaikat Malik menjaga Neraka, sedangkan penjaga Surga adalah Malaikat Ridwan.','Salah! Malaikat Malik bertugas menjaga pintu Neraka.'),
+      TF(7,'Sedang','👁️','غَيْبٌ','Makhluk gaib','Malaikat termasuk makhluk gaib yang tidak dapat dilihat mata biasa, namun wajib kita yakini keberadaannya.',true,'Termasuk Rukun Iman yang kedua.','Benar! Kita wajib mengimani keberadaan para malaikat.'),
+      SHORT(7,'Mudah','📖','جِبْرِيلُ','Penyampai wahyu','Malaikat yang bertugas menyampaikan wahyu kepada para Nabi bernama Malaikat...',['jibril'],'Jibril','Malaikat pertama dari 10 malaikat.','Malaikat Jibril bertugas menyampaikan wahyu.'),
+      SHORT(7,'Mudah','🌧️','مِيكَائِيلُ','Pembagi rezeki & hujan','Malaikat yang bertugas menurunkan hujan dan membagikan rezeki adalah Malaikat...',['mikail','mika\'il'],'Mikail','Dimulai dengan huruf M.','Malaikat Mikail bertugas mengatur hujan dan rezeki.'),
+      SHORT(7,'Sedang','🌺','رِضْوَانُ','Penjaga Surga','Malaikat penjaga pintu Surga bernama Malaikat...',['ridwan','ridhwan'],'Ridwan','Artinya keridhaan.','Malaikat Ridwan menjaga pintu Surga.'),
+      MATCH(7,'Mudah','👼','الْمَلَائِكَةُ ١','Jodohkan Malaikat & Tugasnya (1)','Pasangkan nama malaikat di kiri dengan tugasnya yang tepat di kanan!',
+        [{left:'Malaikat Jibril',right:'Menyampaikan wahyu'},{left:'Malaikat Mikail',right:'Menurunkan hujan & rezeki'},{left:'Malaikat Izrail',right:'Mencabut nyawa'}],'Cocokkan 3 malaikat utama dengan tugasnya.','Jibril (wahyu), Mikail (rezeki/hujan), Izrail (mencabut nyawa).'),
+      MATCH(7,'Sedang','📝','الْمَلَائِكَةُ ٢','Jodohkan Malaikat & Tugasnya (2)','Pasangkan nama malaikat di kiri dengan tugasnya yang sesuai!',
+        [{left:'Malaikat Israfil',right:'Meniup sangkakala kiamat'},{left:'Malaikat Raqib',right:'Mencatat amal kebaikan'},{left:'Malaikat Atid',right:'Mencatat amal keburukan'}],'Israfil = sangkakala, Raqib = baik, Atid = buruk.','Setiap malaikat melaksanakan tugas dari Allah tanpa pernah lalai.'),
+      MATCH(7,'Sulit','🚪','الْمَلَائِكَةُ ٣','Jodohkan Malaikat & Tugasnya (3)','Pasangkan malaikat penjaga kubur, surga, dan neraka berikut!',
+        [{left:'Munkar & Nakir',right:'Menanyai di alam kubur'},{left:'Malaikat Ridwan',right:'Menjaga pintu Surga'},{left:'Malaikat Malik',right:'Menjaga pintu Neraka'}],'Munkar-Nakir di kubur, Ridwan di Surga, Malik di Neraka.','Mengingat tugas malaikat membuat kita rajin beramal saleh.'),
+
+      // ==================== MATERI 8: SIFAT-SIFAT ALLAH & ASMAUL HUSNA (20 SOAL) ====================
+      MC(8,'Mudah','✨','٩٩ اسْمًا','Nama-nama indah milik Allah','Berapakah jumlah Asmaul Husna (nama-nama Allah yang paling baik dan indah)?',
+        [{i:'1️⃣',t:'10 Nama'},{i:'2️⃣',t:'25 Nama'},{i:'9️⃣',t:'99 Nama'},{i:'💯',t:'100 Nama'}],2,'Barang siapa menghafal dan mengamalkannya akan masuk surga.','Asmaul Husna berjumlah 99 nama yang indah.'),
+      MC(8,'Mudah','💝','اَلرَّحْمٰنُ','Asmaul Husna pertama','Asmaul Husna "Ar-Rahman" memiliki arti Allah Maha...',
+        [{i:'💝',t:'Pengasih'},{i:'👑',t:'Merajai'},{i:'👁️',t:'Melihat'},{i:'🎨',t:'Pencipta'}],0,'Kasih sayang Allah diberikan kepada seluruh makhluk di dunia.','Ar-Rahman artinya Allah Maha Pengasih.'),
+      MC(8,'Mudah','💖','اَلرَّحِيمُ','Asmaul Husna kedua','Asmaul Husna "Ar-Rahim" memiliki arti Allah Maha...',
+        [{i:'💖',t:'Penyayang'},{i:'👂',t:'Mendengar'},{i:'⚖️',t:'Adil'},{i:'💪',t:'Kuat'}],0,'Kasih sayang khusus Allah bagi hamba-Nya yang beriman.','Ar-Rahim artinya Allah Maha Penyayang.'),
+      MC(8,'Sedang','🎨','اَلْخَالِقُ','Pencipta alam semesta','Allah SWT menciptakan langit, bumi, matahari, dan seluruh makhluk tanpa bantuan siapa pun karena Allah bernama...',
+        [{i:'🎨',t:'Al-Khaliq (Maha Pencipta)'},{i:'👑',t:'Al-Malik (Maha Merajai)'},{i:'🕊️',t:'As-Salam (Maha Pemberi Keselamatan)'},{i:'⚖️',t:'Al-\'Adl (Maha Adil)'}],0,'Berasal dari kata Khalaqa (menciptakan).','Al-Khaliq artinya Allah Maha Pencipta.'),
+      MC(8,'Sedang','☝️','وُجُودٌ','Sifat Wajib Allah pertama','Sifat wajib bagi Allah yang pertama adalah "Wujud", yang artinya Allah itu...',
+        [{i:'🌍',t:'Ada'},{i:'♾️',t:'Kekal'},{i:'👑',t:'Berkuasa'},{i:'💓',t:'Hidup'}],0,'Adanya alam semesta menjadi bukti bahwa Allah itu Wujud (Ada).','Wujud artinya Allah itu pasti Ada.'),
+      MC(8,'Sulit','♾️','قِدَمٌ وَبَقَاءٌ','Sifat Wajib Allah ke-2 & ke-3','Sifat wajib Allah "Qidam" dan "Baqa\'" secara berurutan memiliki arti...',
+        [{i:'♾️',t:'Terdahulu (tanpa awal) dan Kekal (abadi)'},{i:'👁️',t:'Melihat dan Mendengar'},{i:'🗣️',t:'Berfirman dan Berkehendak'},{i:'📚',t:'Mengetahui dan Hidup'}],0,'Allah tidak ada permulaannya dan tidak akan pernah binasa.','Qidam artinya Maha Terdahulu dan Baqa\' artinya Maha Kekal.'),
+      MULTI(8,'Sedang','✨','أَسْمَاءُ اللّٰهِ الْحُسْنَى','Mengenal Asmaul Husna','Manakah di bawah ini yang termasuk Asmaul Husna beserta artinya yang tepat? (Pilih 3 jawaban)',
+        [{i:'👑',t:'Al-Malik (Maha Merajai)'},{i:'✨',t:'Al-Quddus (Maha Suci)'},{i:'🕊️',t:'As-Salam (Maha Pemberi Keselamatan)'},{i:'😴',t:'An-Naum (Maha Tidur)'}],[0,1,2],'Allah tidak pernah mengantuk apalagi tidur.','Al-Malik, Al-Quddus, dan As-Salam adalah bagian dari 99 Asmaul Husna.'),
+      MULTI(8,'Sedang','👁️','اَلسَّمِيعُ وَالْبَصِيرُ','Allah Maha Mendengar & Melihat','Sifat Allah As-Sami\' (Maha Mendengar) dan Al-Bashir (Maha Melihat) mengajarkan anak Muslim untuk... (Pilih 3 jawaban)',
+        [{i:'🗣️',t:'Selalu berkata jujur dan sopan'},{i:'🤝',t:'Tetap berbuat baik meski tidak dilihat orang lain'},{i:'🤲',t:'Rajin berdoa karena Allah mendengar doa kita'},{i:'🤥',t:'Berani berbohong saat sendirian'}],[0,1,2],'Allah selalu mengetahui setiap ucapan dan perbuatan kita.','Meyakini As-Sami\' dan Al-Bashir membuat kita selalu jujur dan berhati-hati.'),
+      MULTI(8,'Sulit','☝️','صِفَاتُ اللّٰهِ الْوَاجِبَةُ','Kelompok Sifat Wajib Allah','Manakah yang termasuk dalam 20 Sifat Wajib bagi Allah SWT? (Pilih 3 jawaban)',
+        [{i:'💓',t:'Hayat (Maha Hidup)'},{i:'📚',t:'\'Ilmu (Maha Mengetahui)'},{i:'👑',t:'Qudrat (Maha Berkuasa)'},{i:'😢',t:'Fana\' (Binasa)'}],[0,1,2],'Fana\' (binasa) adalah sifat mustahil bagi Allah.','Hayat, \'Ilmu, dan Qudrat adalah sifat wajib bagi Allah SWT.'),
+      MULTI(8,'Sulit','⚖️','اَلْعَدْلُ وَالْحَكِيمُ','Asmaul Husna & Artinya','Manakah pasangan Asmaul Husna yang artinya benar? (Pilih 2 jawaban)',
+        [{i:'⚖️',t:'Al-\'Adl = Maha Adil'},{i:'☝️',t:'Al-Ahad = Maha Esa (Satu)'},{i:'🏃',t:'Al-Kasal = Maha Malas'},{i:'😨',t:'Al-Khauf = Maha Takut'}],[0,1],'Al-\'Adl dan Al-Ahad adalah nama mulia Allah.','Al-\'Adl berarti Maha Adil dan Al-Ahad berarti Maha Esa.'),
+      TF(8,'Mudah','☝️','اَلْأَحَدُ','Keesaan Allah SWT','Allah SWT itu Maha Esa (Al-Ahad), artinya Allah hanya Satu dan tidak ada sekutu bagi-Nya.',true,'Dijelaskan dalam Surat Al-Ikhlas ayat 1.','Benar! Allah Maha Esa, tidak beranak dan tidak diperanakkan.'),
+      TF(8,'Sedang','👀','اَلْبَصِيرُ','Penglihatan Allah','Penglihatan Allah SWT (Al-Bashir) terbatas hanya pada benda-benda yang terang saja.',false,'Allah Maha Melihat segala sesuatu baik di tempat terang maupun gelap gulita.','Salah! Penglihatan Allah tidak terbatas dan meliputi segala sesuatu.'),
+      TF(8,'Sulit','✨','مُخَالَفَتُهُ لِلْحَوَادِثِ','Sifat Salbiyah Allah','Sifat wajib Allah "Mukhalafatu lil hawaditsi" berarti Allah berbeda dengan semua makhluk ciptaan-Nya.',true,'Tidak ada satu pun makhluk yang menyerupai Allah.','Benar! Allah Maha Suci dan berbeda dengan makhluk-Nya.'),
+      TF(8,'Sulit','💪','قِيَامُهُ بِنَفْسِهِ','Allah berdiri sendiri','Sifat "Qiyamuhu binafsihi" artinya Allah berdiri sendiri dan tidak membutuhkan bantuan siapa pun.',true,'Justru seluruh makhluklah yang membutuhkan pertolongan Allah.','Benar! Allah Maha Kaya dan berdiri sendiri.'),
+      SHORT(8,'Mudah','💝','اَلرَّحْمٰنُ','Arti Ar-Rahman','Asmaul Husna Ar-Rahman artinya Allah Maha...',['pengasih'],'Pengasih','Bismillahirrahmanirrahim = Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang.','Ar-Rahman artinya Maha Pengasih.'),
+      SHORT(8,'Sedang','🎨','اَلْخَالِقُ','Allah Maha Pencipta','Asmaul Husna yang artinya Allah Maha Pencipta adalah Al-...',['khaliq','kholiq','khalik'],'Khaliq','Dimulai dengan huruf Kho.','Al-Khaliq artinya Allah Maha Pencipta.'),
+      SHORT(8,'Sulit','♾️','بَقَاءٌ','Sifat kekal Allah','Sifat wajib bagi Allah yang artinya Maha Kekal selamanya adalah...',['baqa','baqa\'','baqo'],'Baqa\'','Wujud, Qidam, ...','Baqa\' artinya Allah Maha Kekal.'),
+      MATCH(8,'Mudah','✨','أَسْمَاءُ اللّٰهِ ١','Jodohkan Asmaul Husna (1)','Pasangkan Asmaul Husna di kiri dengan artinya yang benar di kanan!',
+        [{left:'Ar-Rahman',right:'Maha Pengasih'},{left:'Ar-Rahim',right:'Maha Penyayang'},{left:'Al-Malik',right:'Maha Merajai'}],'Tiga nama pembuka dalam urutan 99 Asmaul Husna.','Ar-Rahman (Pengasih), Ar-Rahim (Penyayang), Al-Malik (Merajai).'),
+      MATCH(8,'Sedang','👁️','أَسْمَاءُ اللّٰهِ ٢','Jodohkan Asmaul Husna (2)','Pasangkan nama indah Allah di kiri dengan maknanya di kanan!',
+        [{left:'As-Sami\'',right:'Maha Mendengar'},{left:'Al-Bashir',right:'Maha Melihat'},{left:'Al-\'Alim',right:'Maha Mengetahui'}],'Sami\' = mendengar, Bashir = melihat, \'Alim = mengetahui.','Allah Maha Mendengar, Melihat, dan Mengetahui segala sesuatu.'),
+      MATCH(8,'Sulit','☝️','صِفَاتُ اللّٰهِ','Jodohkan Sifat Wajib Allah','Pasangkan sifat wajib Allah di kiri dengan artinya di kanan!',
+        [{left:'Wujud',right:'Ada'},{left:'Qidam',right:'Terdahulu tanpa permulaan'},{left:'Baqa\'',right:'Kekal selamanya'}],'Tiga sifat wajib Allah yang paling awal.','Wujud (Ada), Qidam (Terdahulu), Baqa\' (Kekal).'),
+
+      // ==================== MATERI 9: DOA-DOA & SURAT-SURAT PENDEK (20 SOAL) ====================
+      MC(9,'Mudah','📖','الْفَاتِحَةُ','Induk Al-Qur\'an (Ummul Qur\'an)','Surat pertama dalam Al-Qur\'an yang wajib dibaca dalam setiap rakaat sholat adalah...',
+        [{i:'📖',t:'Surat Al-Fatihah'},{i:'💎',t:'Surat Al-Ikhlas'},{i:'🕊️',t:'Surat An-Nas'},{i:'🌅',t:'Surat Al-Falaq'}],0,'Terdiri dari 7 ayat dan artinya Pembukaan.','Surat Al-Fatihah adalah surat pembuka Al-Qur\'an.'),
+      MC(9,'Mudah','☝️','قُلْ هُوَ اللّٰهُ أَحَدٌ','Surat tentang keesaan Allah','Ayat "Qul huwallahu ahad" merupakan ayat pertama dari surat...',
+        [{i:'💎',t:'Surat Al-Ikhlas'},{i:'⏳',t:'Surat Al-Asr'},{i:'🐘',t:'Surat Al-Fil'},{i:'🌊',t:'Surat Al-Kautsar'}],0,'Terdiri dari 4 ayat.','Qul huwallahu ahad adalah ayat pertama Surat Al-Ikhlas.'),
+      MC(9,'Mudah','🛏️','بِاسْمِكَ اللّٰهُمَّ أَحْيَا','Doa sebelum tidur','Bacaan "Bismika Allahumma ahya wa bismika amuut" adalah doa ketika hendak...',
+        [{i:'😴',t:'Tidur'},{i:'🍚',t:'Makan'},{i:'🚿',t:'Masuk kamar mandi'},{i:'🏫',t:'Belajar'}],0,'Artinya: Dengan nama-Mu ya Allah aku hidup dan aku mati.','Doa tersebut dibaca sebelum tidur.'),
+      MC(9,'Sedang','⏳','وَالْعَصْرِ','Surat tentang menghargai waktu','Surat pendek yang menjelaskan bahwa manusia berada dalam kerugian kecuali orang yang beriman, beramal saleh, serta saling menasihati dalam kebenaran dan kesabaran adalah...',
+        [{i:'⏳',t:'Surat Al-Asr'},{i:'🤲',t:'Surat Al-Ma\'un'},{i:'🔥',t:'Surat Al-Lahab'},{i:'🏆',t:'Surat An-Nasr'}],0,'Terdiri dari 3 ayat dan diawali kata Wal-\'Asr (Demi masa).','Surat Al-Asr mengajarkan pentingnya disiplin waktu dan amal saleh.'),
+      MC(9,'Sulit','🌊','إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ','Surat terpendek dalam Al-Qur\'an','Surat Al-Kautsar merupakan surat terpendek dalam Al-Qur\'an yang terdiri dari 3 ayat. Apa arti kata "Al-Kautsar"?',
+        [{i:'🌊',t:'Nikmat yang banyak (dan telaga di surga)'},{i:'🐘',t:'Pasukan bergajah'},{i:'🌅',t:'Waktu subuh'},{i:'⛰️',t:'Bukit pasir'}],0,'Dalam surat ini kita diperintahkan mendirikan sholat dan berkurban.','Al-Kautsar berarti nikmat yang melimpah serta nama telaga Nabi SAW di surga.'),
+      MC(9,'Sulit','💎','لَكُمْ دِينُكُمْ وَلِيَ دِينِ','Toleransi antarumat beragama','Ayat "Lakum dinukum waliyadin" (Untukmu agamamu, dan untukkulah agamaku) terdapat pada akhir surat...',
+        [{i:'💎',t:'Surat Al-Kafirun'},{i:'🏆',t:'Surat An-Nasr'},{i:'🕊️',t:'Surat An-Nas'},{i:'🤲',t:'Surat Al-Ma\'un'}],0,'Terdiri dari 6 ayat.','Surat Al-Kafirun mengajarkan prinsip toleransi tanpa mencampuradukkan keyakinan.'),
+      MULTI(9,'Mudah','🛡️','الْمُعَوِّذَتَانِ','Surat perlindungan dari kejahatan','Manakah dua surat pendek yang sering dibaca untuk memohon perlindungan Allah dari kejahatan makhluk dan bisikan setan? (Pilih 2 jawaban)',
+        [{i:'🌅',t:'Surat Al-Falaq'},{i:'🕊️',t:'Surat An-Nas'},{i:'🐘',t:'Surat Al-Fil'},{i:'🐪',t:'Surat Quraisy'}],[0,1],'Keduanya diawali dengan "Qul a\'udzu birabbil..."','Al-Falaq dan An-Nas disebut Al-Mu\'awwidzatain (dua surat perlindungan).'),
+      MULTI(9,'Sedang','🤲','أَدْعِيَةٌ يَوْمِيَّةٌ','Doa sehari-hari anak sholeh','Manakah pasangan doa dan kegiatannya yang BENAR di bawah ini? (Pilih 3 jawaban)',
+        [{i:'📚',t:'Rabbi zidni \'ilma = Doa sebelum belajar'},{i:'🍽️',t:'Allahumma barik lana fima razaqtana = Doa sebelum makan'},{i:'👨‍👩‍👧',t:'Rabbighfirli waliwalidayya = Doa untuk kedua orang tua'},{i:'😴',t:'Alhamdulillahilladzi ahyana = Doa masuk WC'}],[0,1,2],'Alhamdulillahilladzi ahyana adalah doa bangun tidur.','Membiasakan doa sehari-hari membuat aktivitas kita bernilai ibadah.'),
+      MULTI(9,'Sulit','🤲','سُورَةُ الْمَاعُونِ','Pesan Surat Al-Ma\'un','Dalam Surat Al-Ma\'un, siapakah ciri-ciri orang yang disebut mendustakan agama? (Pilih 3 jawaban)',
+        [{i:'😢',t:'Menghardik anak yatim'},{i:'🍲',t:'Tidak menganjurkan memberi makan orang miskin'},{i:'🕌',t:'Lalai terhadap sholatnya dan berbuat riya\''},{i:'🎁',t:'Suka bersedekah dengan ikhlas'}],[0,1,2],'Surat Al-Ma\'un mengajarkan kepedulian sosial dan keikhlasan sholat.','Menghardik anak yatim, enggan membantu fakir miskin, dan lalai sholat adalah ciri pendusta agama.'),
+      MULTI(9,'Sulit','🏆','سُورَةُ النَّصْرِ','Pesan Surat An-Nasr','Ketika pertolongan Allah dan kemenangan (Fathu Makkah) telah datang dalam Surat An-Nasr, apa yang diperintahkan Allah kepada kita? (Pilih 3 jawaban)',
+        [{i:'✨',t:'Bertasbih memuji Tuhanmu'},{i:'🤲',t:'Memohon ampun (beristighfar) kepada-Nya'},{i:'💖',t:'Meyakini Allah Maha Penerima Taubat'},{i:'😤',t:'Menyombongkan diri di depan orang lain'}],[0,1,2],'Fasabbih bihamdi rabbika wastaghfirh, innahu kana tawwaba.','Saat meraih kemenangan, kita diperintahkan bertasbih, memuji Allah, dan beristighfar.'),
+      TF(9,'Mudah','📖','٧ آيَاتٍ','Jumlah ayat Al-Fatihah','Surat Al-Fatihah terdiri dari 7 ayat dan disebut juga Ummul Qur\'an (Induk Al-Qur\'an).',true,'Bismillahirrahmanirrahim adalah ayat pertamanya.','Benar! Surat Al-Fatihah memiliki 7 ayat.'),
+      TF(9,'Sedang','🐘','سُورَةُ الْفِيلِ','Kisah pasukan gajah','Surat Al-Fil menceritakan pasukan bergajah Raja Abrahah yang dihancurkan oleh burung Ababil yang membawa batu dari tanah terbakar.',true,'Peristiwa ini terjadi pada tahun kelahiran Nabi Muhammad SAW.','Benar! Allah melindungi Ka\'bah dengan mengirimkan burung Ababil.'),
+      TF(9,'Sulit','🕌','دُعَاءُ الْمَسْجِدِ','Doa masuk dan keluar masjid','Saat masuk masjid kita membaca "Allahummaftah li abwaba rahmatik" (bukakanlah pintu rahmat-Mu).',true,'Masuk masjid mendahulukan kaki kanan, keluar mendahulukan kaki kiri.','Benar! Doa masuk masjid memohon dibukakan pintu-pintu rahmat Allah.'),
+      TF(9,'Sulit','🚗','دُعَاءُ السَّفَرِ','Doa naik kendaraan','Bacaan "Subhanalladzi sakhkhara lana hadza wa ma kunna lahu muqrinin" adalah doa ketika hendak tidur.',false,'Itu adalah doa ketika naik kendaraan atau bepergian.','Salah! Bacaan tersebut adalah doa naik kendaraan.'),
+      SHORT(9,'Mudah','📖','الْفَاتِحَةُ','Surat pembuka Al-Qur\'an','Surat pertama dalam Al-Qur\'an yang wajib dibaca saat sholat adalah Al-...',['fatihah','fatihah'],'Fatihah','Artinya Pembukaan.','Surat Al-Fatihah adalah surat pembuka Al-Qur\'an.'),
+      SHORT(9,'Sedang','📚','عِلْمًا','Doa sebelum belajar','Lengkapi doa sebelum belajar: "Rabbi zidni ... warzuqni fahma" (Ya Tuhanku tambahkanlah aku ilmu).',['ilma','ilman','\'ilma','\'ilman'],'Ilma','Artinya ilmu pengetahuan.','Rabbi zidni \'ilma warzuqni fahma.'),
+      SHORT(9,'Sulit','🕊️','النَّاسُ','Surat penutup Al-Qur\'an','Surat ke-114 yang menjadi surat paling akhir dalam Al-Qur\'an adalah Surat An-...',['nas','naas'],'Nas','Artinya Manusia.','Surat An-Nas adalah surat terakhir dalam Al-Qur\'an.'),
+      MATCH(9,'Mudah','🤲','الْأَدْعِيَةُ','Jodohkan Doa Harian & Waktunya','Pasangkan potongan doa di kiri dengan waktu membacanya di kanan!',
+        [{left:'Bismika Allahumma ahya...',right:'Doa sebelum tidur'},{left:'Allahumma barik lana...',right:'Doa sebelum makan'},{left:'Rabbi zidni \'ilma...',right:'Doa sebelum belajar'}],'Perhatikan kata kunci tiap doa.','Membaca doa sebelum beraktivitas mendatangkan keberkahan.'),
+      MATCH(9,'Sedang','📖','السُّوَرُ الْقَصِيرَةُ','Jodohkan Nama Surat & Artinya','Pasangkan nama surat pendek di kiri dengan arti namanya di kanan!',
+        [{left:'Al-Fatihah',right:'Pembukaan'},{left:'An-Nas',right:'Manusia'},{left:'Al-Falaq',right:'Waktu Subuh'}],'Fatihah = pembuka, Nas = manusia, Falaq = subuh.','Mengetahui arti nama surat membantu kita memahami isinya.'),
+      MATCH(9,'Sulit','🌟','آيَاتُ الْقُرْآنِ','Jodohkan Potongan Ayat & Suratnya','Pasangkan potongan ayat di kiri dengan nama suratnya di kanan!',
+        [{left:'Qul huwallahu ahad',right:'Surat Al-Ikhlas'},{left:'Wal-\'ashri innal insana lafi khusr',right:'Surat Al-Asr'},{left:'Inna a\'thainakal kautsar',right:'Surat Al-Kautsar'}],'Cocokkan bunyi ayat dengan judul suratnya.','Mengenali ayat-ayat Juz Amma mempermudah hafalan Al-Qur\'an.'),
+
+      // ==================== MATERI 10: HADITS-HADITS PENDEK PILIHAN (20 SOAL) ====================
+      MC(10,'Mudah','😊','التَّبَسُّمُ صَدَقَةٌ','Hadits tentang senyum','Menurut hadits Rasulullah SAW: "Tabassumuka fi wajhi akhika laka..." (Senyummu di hadapan saudaramu adalah...)',
+        [{i:'🎁',t:'Sedekah'},{i:'😴',t:'Tidur'},{i:'🏃',t:'Olahraga'},{i:'🎮',t:'Permainan'}],0,'Senyum tulus membuat saudara kita bahagia dan bernilai pahala.','Senyummu di hadapan saudaramu adalah sedekah (HR. Tirmidzi).'),
+      MC(10,'Mudah','🧼','الطُّهُورُ شَطْرُ الْإِيمَانِ','Hadits tentang kebersihan','Hadits pendek yang sering kita dengar: "Kebersihan itu adalah sebagian dari..."',
+        [{i:'💖',t:'Iman'},{i:'🎨',t:'Seni'},{i:'⚽',t:'Olahraga'},{i:'🍽️',t:'Makanan'}],0,'At-thahuru syathrul iman (Kesucian/kebersihan adalah separuh iman).','Kebersihan adalah sebagian dari iman (HR. Muslim).'),
+      MC(10,'Mudah','👩‍👧','الْجَنَّةُ تَحْتَ أَقْدَامِ الْأُمَّهَاتِ','Hadits berbakti kepada orang tua','Menurut hadits Nabi SAW, surga itu berada di bawah telapak kaki...',
+        [{i:'👩‍👧',t:'Ibu'},{i:'👑',t:'Raja'},{i:'👮',t:'Polisi'},{i:'🧑‍🚀',t:'Pilot'}],0,'Ridha Allah terletak pada ridha kedua orang tua.','Kita wajib berbakti, menghormati, dan mendoakan Ibu serta Ayah.'),
+      MC(10,'Sedang','📚','طَلَبُ الْعِلْمِ فَرِيضَةٌ','Hadits kewajiban belajar','Hadits Nabi berbunyi: "Thalabul \'ilmi faridhatun \'ala kulli muslimin", artinya menuntut ilmu itu hukumnya...',
+        [{i:'🎓',t:'Wajib bagi setiap Muslim'},{i:'🤷',t:'Tidak perlu dilakukan'},{i:'👑',t:'Khusus untuk raja saja'},{i:'😴',t:'Boleh ditinggalkan'}],0,'Baik laki-laki maupun perempuan wajib menuntut ilmu.','Menuntut ilmu adalah kewajiban bagi setiap Muslim (HR. Ibnu Majah).'),
+      MC(10,'Sulit','😠','لَا تَغْضَبْ وَلَكَ الْجَنَّةُ','Hadits menahan amarah','Ketika seorang sahabat meminta nasihat singkat kepada Rasulullah SAW, beliau mengulang tiga kali ucapan "La taghdhab", yang artinya...',
+        [{i:'🧊',t:'Jangan marah (maka bagimu surga)'},{i:'🏃',t:'Jangan berlari'},{i:'🍽️',t:'Jangan makan banyak'},{i:'🗣️',t:'Jangan berbicara'}],0,'Menahan amarah adalah ciri orang yang kuat.','La taghdhab wa lakal jannah artinya Jangan marah, maka bagimu surga (HR. Bukhari).'),
+      MC(10,'Sulit','🤫','فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ','Hadits menjaga lisan','Rasulullah SAW bersabda: "Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau..."',
+        [{i:'🤫',t:'Diam'},{i:'🗣️',t:'Berteriak keras'},{i:'🤥',t:'Berdusta'},{i:'😠',t:'Mengejek temannya'}],0,'Lisan yang terjaga akan menyelamatkan kita dari dosa.','Hendaklah berkata baik atau diam (HR. Bukhari & Muslim).'),
+      MULTI(10,'Sedang','🤝','حُبُّ الْأَخِ','Hadits persaudaraan sesama Muslim','Berdasarkan hadits-hadits Nabi SAW, sikap apa saja yang mencerminkan persaudaraan sesama Muslim? (Pilih 3 jawaban)',
+        [{i:'💖',t:'Mencintai saudaranya sebagaimana mencintai dirinya sendiri'},{i:'🤝',t:'Saling menebarkan salam (Assalamu\'alaikum)'},{i:'🎁',t:'Saling memberi hadiah agar tumbuh rasa kasih sayang'},{i:'🚫',t:'Mendiamkan teman lebih dari 3 hari'}],[0,1,2],'Sesama Muslim adalah saudara yang saling menyayangi.','Menyayangi sesama, menebar salam, dan saling memberi hadiah adalah ajaran hadits Nabi.'),
+      MULTI(10,'Sedang','🍽️','آدَابُ الطَّعَامِ','Hadits adab makan dan minum','Dalam hadits kepada Umar bin Abi Salamah, Rasulullah SAW mengajarkan 3 adab makan, yaitu... (Pilih 3 jawaban)',
+        [{i:'✨',t:'Membaca Bismillah sebelum makan'},{i:'✋',t:'Makan menggunakan tangan kanan'},{i:'🍽️',t:'Mengambil makanan yang terdekat lebih dahulu'},{i:'👈',t:'Makan dengan tangan kiri sambil berdiri'}],[0,1,2],'Ya ghulam, sammillah, wa kul biyaminik, wa kul mimma yalik.','Membaca Bismillah, makan dengan tangan kanan, dan mengambil yang terdekat adalah sunnah Nabi.'),
+      MULTI(10,'Sulit','🌟','خَيْرُ النَّاسِ','Hadits sebaik-baik manusia','Menurut hadits-hadits Rasulullah SAW, siapakah di antara golongan manusia yang disebut "sebaik-baik kalian"? (Pilih 3 jawaban)',
+        [{i:'📖',t:'Orang yang belajar Al-Qur\'an dan mengajarkannya'},{i:'🤝',t:'Orang yang paling bermanfaat bagi manusia lainnya'},{i:'😊',t:'Orang yang paling baik akhlaknya'},{i:'😤',t:'Orang yang paling suka pamer harta'}],[0,1,2],'Khairukum man ta\'allamal Qur\'ana wa \'allamahu, wa khairunnas anfa\'uhum linnas.','Belajar/mengajar Al-Qur\'an, bermanfaat bagi sesama, dan berakhlak mulia adalah ciri Muslim terbaik.'),
+      MULTI(10,'Sulit','💖','إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ','Hadits tentang Niat','Hadits pertama dalam Shahih Bukhari berbunyi "Innamal a\'malu binniyyat" yang mengajarkan bahwa... (Pilih 2 jawaban)',
+        [{i:'💖',t:'Setiap amal perbuatan tergantung pada niatnya'},{i:'☝️',t:'Niat yang ikhlas karena Allah membuat amal berpahala'},{i:'💰',t:'Amal diterima hanya jika dilihat banyak orang'},{i:'😴',t:'Niat tidak penting dalam ibadah'}],[0,1],'Niat berada di dalam hati sebelum beramal.','Segala amal tergantung niatnya, sehingga kita harus ikhlas karena Allah SWT.'),
+      TF(10,'Mudah','✋','الْيَدُ الْعُلْيَا','Tangan di atas lebih baik','Dalam hadits Nabi SAW disebutkan bahwa tangan di atas (memberi) lebih baik daripada tangan di bawah (meminta-minta).',true,'Al-yadul \'ulya khairun minal yadis sufla.','Benar! Islam mendorong umatnya rajin bekerja dan suka berbagi.'),
+      TF(10,'Sedang','👋','إِفْشَاءُ السَّلَامِ','Menebarkan salam','Mengucapkan salam "Assalamu\'alaikum" saat bertemu sesama Muslim dapat menumbuhkan rasa cinta dan persaudaraan.',true,'Jawaban salam adalah "Wa\'alaikumussalam warahmatullahi wabarakatuh".','Benar! Menebarkan salam adalah amalan yang sangat dicintai Rasulullah SAW.'),
+      TF(10,'Sulit','🕊️','لَا يَدْخُلُ الْجَنَّةَ نَمَّامٌ','Larangan mengadu domba','Rasulullah SAW melarang sifat Namimah (mengadu domba antar teman) karena dapat merusak persaudaraan.',true,'Anak sholeh selalu mendamaikan teman yang berselisih.','Benar! Mengadu domba adalah perbuatan tercela yang dilarang Nabi SAW.'),
+      TF(10,'Sulit','❤️','الرَّاحِمُونَ','Kasih sayang kepada makhluk','Nabi SAW bersabda: "Sayangilah makhluk yang ada di bumi, niscaya yang ada di langit (Allah dan malaikat) akan menyayangimu."',true,'Termasuk menyayangi hewan peliharaan dan tumbuhan.','Benar! Islam adalah agama kasih sayang (Rahmatan lil \'Alamin).'),
+      SHORT(10,'Mudah','🎁','صَدَقَةٌ','Arti senyum kepada saudara','Lengkapilah arti hadits ini: "Senyummu di hadapan saudaramu adalah..."',['sedekah','shodaqoh','shadaqah'],'Sedekah','Tabassumuka fi wajhi akhika laka shadaqah.','Senyummu di hadapan saudaramu bernilai sedekah.'),
+      SHORT(10,'Sedang','🧼','الْإِيمَانِ','Hadits kebersihan','Lengkapilah terjemahan hadits: "Kebersihan itu adalah sebagian dari..."',['iman'],'Iman','An-nadhafatu minal iman.','Kebersihan adalah sebagian dari iman.'),
+      SHORT(10,'Sulit','💖','بِالنِّيَّاتِ','Hadits pertama Bukhari','Lengkapilah hadits: "Sesungguhnya setiap amal perbuatan itu tergantung pada..."',['niat','niatnya','niat-niatnya'],'Niat','Innamal a\'malu binniyyat.','Setiap amal tergantung pada niatnya.'),
+      MATCH(10,'Mudah','🎓','الْحَدِيثُ ١','Jodohkan Hadits Pendek & Artinya (1)','Pasangkan lafaz hadits pendek di kiri dengan artinya yang tepat di kanan!',
+        [{left:'La taghdhab',right:'Jangan marah'},{left:'Tabassumuka shadaqah',right:'Senyummu adalah sedekah'},{left:'Thalabul \'ilmi faridhah',right:'Menuntut ilmu itu wajib'}],'Cocokkan potongan hadits populer.','Menghafal hadits pendek menjadi pedoman perilaku sehari-hari.'),
+      MATCH(10,'Sedang','🍽️','الْحَدِيثُ ٢','Jodohkan Adab Sunnah Nabi','Pasangkan kegiatan di kiri dengan sunnah yang diajarkan Nabi SAW!',
+        [{left:'Saat makan & minum',right:'Gunakan tangan kanan & duduk'},{left:'Saat bertemu teman',right:'Tersenyum & ucapkan salam'},{left:'Saat mendengar kabar baik',right:'Bersyukur & ucap Alhamdulillah'}],'Teladani akhlak Rasulullah SAW dalam keseharian.','Mengikuti sunnah Nabi membuat hidup tertib dan berpahala.'),
+      MATCH(10,'Sulit','🌟','الْحَدِيثُ ٣','Jodohkan Hikmah Hadits','Pasangkan ajaran hadits di kiri dengan hikmahnya di kanan!',
+        [{left:'Silaturahmi',right:'Melapangkan rezeki & mempererat saudara'},{left:'Berkata baik atau diam',right:'Menjaga lisan dari menyakiti orang'},{left:'Tangan di atas',right:'Gemar bersedekah & berbagi'}],'Cocokkan setiap amalan dengan manfaatnya.','Hadits Nabi SAW penuh hikmah untuk kebahagiaan dunia dan akhirat.'),
+
+      // ==================== MATERI 11: KALIMAT THAYYIBAH & PERBUATAN TERPUJI (20 SOAL) ====================
+      MC(11,'Mudah','✨','بِسْمِ اللّٰهِ','Kalimat Basmalah','Sebelum memulai makan, belajar, atau menulis, kalimat thayyibah yang kita baca adalah...',
+        [{i:'✨',t:'Bismillahirrahmanirrahim'},{i:'🙌',t:'Alhamdulillah'},{i:'😢',t:'Innalillahi'},{i:'🤲',t:'Astaghfirullah'}],0,'Artinya: Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang.','Membaca Basmalah membuat pekerjaan kita diberkahi Allah.'),
+      MC(11,'Mudah','🙌','اَلْحَمْدُ لِلّٰهِ','Kalimat Hamdalah','Ketika mendapat nilai bagus, sembuh dari sakit, atau selesai makan, kita bersyukur dengan mengucapkan...',
+        [{i:'🙌',t:'Alhamdulillah'},{i:'🌟',t:'Subhanallah'},{i:'😢',t:'Innalillahi'},{i:'🤲',t:'Astaghfirullah'}],0,'Artinya: Segala puji bagi Allah.','Alhamdulillah (Hamdalah) adalah ungkapan syukur kepada Allah SWT.'),
+      MC(11,'Mudah','🤲','أَسْتَغْفِرُ اللّٰهَ','Kalimat Istighfar','Apabila kita melakukan kesalahan atau kekhilafan, kita segera memohon ampun kepada Allah dengan membaca...',
+        [{i:'🤲',t:'Astaghfirullahal \'adzim'},{i:'🙌',t:'Alhamdulillah'},{i:'👑',t:'Allahu Akbar'},{i:'🌟',t:'MasyaAllah'}],0,'Artinya: Aku memohon ampun kepada Allah Yang Maha Agung.','Istighfar diucapkan untuk memohon ampunan Allah SWT.'),
+      MC(11,'Sedang','🤝','إِنْ شَاءَ اللّٰهُ','Kalimat InsyaAllah','Ketika berjanji akan datang belajar kelompok besok sore, ucapan yang baik kita sertakan adalah...',
+        [{i:'🤝',t:'InsyaAllah (Jika Allah menghendaki)'},{i:'😢',t:'Innalillahi'},{i:'🤲',t:'Astaghfirullah'},{i:'👋',t:'Ma\'assalamah'}],0,'Dijelaskan dalam Surat Al-Kahfi ayat 23-24.','Mengucapkan InsyaAllah saat berjanji menyandarkan rencana kita kepada kehendak Allah.'),
+      MC(11,'Sedang','💎','الصِّدْقُ','Perbuatan terpuji: Jujur','Berkata apa adanya sesuai kenyataan dan tidak berbohong meskipun tidak ada yang melihat disebut perilaku...',
+        [{i:'💎',t:'Jujur (Shiddiq)'},{i:'😤',t:'Sombong (Takabur)'},{i:'😒',t:'Iri hati (Hasad)'},{i:'😠',t:'Pemarah (Ghadab)'}],0,'Kejujuran membawa kepada kebaikan dan surga.','Jujur adalah akhlak mulia yang sangat dicintai Allah dan Rasul-Nya.'),
+      MC(11,'Sulit','💪','لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ','Kalimat Hauqalah','Bacaan "La haula wa la quwwata illa billah" disebut kalimat Hauqalah yang artinya...',
+        [{i:'💪',t:'Tiada daya dan tiada kekuatan melainkan dengan pertolongan Allah'},{i:'☝️',t:'Tiada Tuhan selain Allah'},{i:'✨',t:'Maha Suci Allah'},{i:'👑',t:'Allah Maha Besar'}],0,'Merupakan salah satu simpanan harta di surga.','Kalimat Hauqalah dibaca saat menghadapi kesulitan agar diberi kekuatan oleh Allah.'),
+      MULTI(11,'Mudah','💖','الْأَخْلَاقُ الْكَرِيمَةُ','Contoh perbuatan terpuji','Manakah di bawah ini yang termasuk contoh perbuatan terpuji (Akhlakul Karimah)? (Pilih 3 jawaban)',
+        [{i:'👩‍👧',t:'Patuh dan santun kepada orang tua dan guru'},{i:'🎁',t:'Suka berbagi makanan dengan teman'},{i:'🧹',t:'Membantu membersihkan rumah dan kelas'},{i:'🤥',t:'Suka mengejek teman'}],[0,1,2],'Pilih perilaku baik yang disenangi Allah.','Berbakti pada orang tua, suka berbagi, dan tolong-menolong adalah akhlak terpuji.'),
+      MULTI(11,'Sedang','✨','الْكَلِمَاتُ الطَّيِّبَةُ','Pasangan Kalimat Thayyibah','Manakah pasangan kalimat thayyibah dan artinya yang BENAR? (Pilih 3 jawaban)',
+        [{i:'✨',t:'Subhanallah = Maha Suci Allah'},{i:'👑',t:'Allahu Akbar = Allah Maha Besar'},{i:'☝️',t:'La ilaha illallah = Tiada Tuhan selain Allah'},{i:'🙌',t:'Alhamdulillah = Aku mohon ampun'}],[0,1,2],'Alhamdulillah artinya Segala puji bagi Allah.','Tasbih, Takbir, dan Tahlil adalah kalimat dzikir yang mulia.'),
+      MULTI(11,'Sulit','🤝','الْأَمَانَةُ وَالتَّعَاوُنُ','Sikap tanggung jawab & tolong-menolong','Manakah sikap yang menunjukkan sifat Amanah dan Ta\'awun (tolong-menolong)? (Pilih 3 jawaban)',
+        [{i:'📦',t:'Menjaga barang titipan teman dengan baik'},{i:'📚',t:'Menyampaikan pesan guru kepada orang tua sesuai aslinya'},{i:'♿',t:'Membantu nenek menyeberang jalan dengan hati-hati'},{i:'📝',t:'Mencontek jawaban teman saat ujian'}],[0,1,2],'Tolong-menolong hanya dalam kebaikan dan ketakwaan, bukan dalam kecurangan.','Menjaga titipan, menyampaikan pesan dengan benar, dan membantu sesama adalah akhlak mulia.'),
+      MULTI(11,'Sulit','🛡️','اجْتِنَابُ الْمَعَاصِي','Menjauhi akhlak tercela','Manakah perilaku tercela yang HARUS dihindari oleh anak Muslim? (Pilih 3 jawaban)',
+        [{i:'😤',t:'Takabur (Sombong meremehkan orang lain)'},{i:'🗣️',t:'Ghibah (Membicarakan keburukan orang lain)'},{i:'😒',t:'Hasad (Iri dengki atas nikmat teman)'},{i:'😊',t:'Qana\'ah (Merasa cukup dan bersyukur)'}],[0,1,2],'Qana\'ah adalah sifat terpuji.','Takabur, Ghibah, dan Hasad adalah penyakit hati yang harus kita jauhi.'),
+      TF(11,'Mudah','🌟','مَا شَاءَ اللّٰهُ','Ungkapan kagum','Ketika melihat pemandangan indah atau teman yang pintar, kita mengucapkan "MasyaAllah" sebagai tanda kagum atas ciptaan dan kehendak Allah.',true,'Menjauhkan kita dari sifat iri hati.','Benar! MasyaAllah artinya atas kehendak Allah.'),
+      TF(11,'Mudah','😢','إِنَّا لِلّٰهِ','Kalimat Istirja saat musibah','Saat mendengar kabar ada tetangga yang sakit atau tertimpa musibah, kita mengucapkan "Inna lillahi wa inna ilaihi raji\'un".',true,'Artinya: Sesungguhnya kami milik Allah dan kepada-Nya kami kembali.','Benar! Kalimat Istirja menenangkan hati saat terkena musibah.'),
+      TF(11,'Sedang','🙏','التَّسَامُحُ','Sifat pemaaf','Memaafkan kesalahan teman yang sudah meminta maaf adalah sifat terpuji yang dicontohkan Rasulullah SAW.',true,'Allah sangat mencintai hamba-Nya yang pemaaf.','Benar! Sifat pemaaf mempererat persahabatan.'),
+      TF(11,'Sulit','🎭','الرِّيَاءُ','Larangan Riya\' (Pamer)','Beribadah atau bersedekah hanya supaya dipuji oleh teman disebut Riya\', dan hal itu dapat menghapus pahala amal.',true,'Ibadah harus dilakukan dengan ikhlas karena Allah semata.','Benar! Kita harus beramal dengan ikhlas tanpa mengharap pujian manusia.'),
+      SHORT(11,'Mudah','🙌','الْحَمْدُ لِلّٰهِ','Ungkapan syukur','Kalimat thayyibah yang diucapkan ketika bersyukur atas nikmat Allah adalah...',['alhamdulillah','alhamdulilah'],'Alhamdulillah','Artinya segala puji bagi Allah.','Alhamdulillah adalah kalimat Hamdalah tanda bersyukur.'),
+      SHORT(11,'Sedang','🤲','أَسْتَغْفِرُ اللّٰهَ','Ungkapan mohon ampun','Kalimat thayyibah untuk memohon ampunan kepada Allah saat berbuat salah adalah...',['astaghfirullah','astagfirullah','istighfar'],'Astaghfirullah','Disebut bacaan Istighfar.','Astaghfirullah artinya aku memohon ampun kepada Allah.'),
+      SHORT(11,'Sulit','💎','أَمَانَةٌ','Sifat dapat dipercaya','Sifat terpuji ketika seseorang dapat dipercaya menjaga titipan atau rahasia disebut...',['amanah'],'Amanah','Salah satu sifat wajib Rasul dan gelar Al-Amin.','Amanah berarti dapat dipercaya dan bertanggung jawab.'),
+      MATCH(11,'Mudah','✨','الْكَلِمَاتُ ١','Jodohkan Kalimat Thayyibah & Situasinya','Pasangkan situasi di kiri dengan ucapan kalimat thayyibah yang tepat!',
+        [{left:'Sebelum mulai makan',right:'Bismillah'},{left:'Selesai makan / dapat hadiah',right:'Alhamdulillah'},{left:'Mendengar kabar musibah',right:'Inna lillahi wa inna ilaihi raji\'un'}],'Sesuaikan ucapan dengan keadaannya.','Membiasakan kalimat thayyibah menjadikan lisan selalu berdzikir.'),
+      MATCH(11,'Sedang','💖','الْأَخْلَاقُ','Jodohkan Akhlak Terpuji & Artinya','Pasangkan istilah akhlak terpuji di kiri dengan artinya di kanan!',
+        [{left:'Shiddiq',right:'Jujur dalam perkataan & perbuatan'},{left:'Tawadhu\'',right:'Rendah hati dan tidak sombong'},{left:'Qana\'ah',right:'Rela dan bersyukur atas pemberian Allah'}],'Tawadhu\' lawan dari sombong.','Akhlak mulia adalah perhiasan terindah bagi seorang Muslim.'),
+      MATCH(11,'Sulit','📿','الْأَذْكَارُ','Jodohkan Nama Bacaan Dzikir','Pasangkan nama bacaan di kiri dengan lafaz dzikirnya di kanan!',
+        [{left:'Bacaan Tasbih',right:'Subhanallah'},{left:'Bacaan Takbir',right:'Allahu Akbar'},{left:'Bacaan Tahlil',right:'La ilaha illallah'}],'Tasbih = Maha Suci, Takbir = Maha Besar, Tahlil = Tiada Tuhan selain Allah.','Tasbih, Takbir, dan Tahlil adalah dzikir yang sangat ringan di lisan namun berat di timbangan amal.'),
+
+      // ==================== MATERI 12: HARI KIAMAT, SURGA & NERAKA (20 SOAL) ====================
+      MC(12,'Mudah','🌍','يَوْمُ الْقِيَامَةِ','Rukun Iman ke-5','Mempercayai bahwa seluruh alam semesta ini suatu saat akan hancur dan berakhir lalu manusia dibangkitkan kembali adalah Rukun Iman yang ke-...',
+        [{i:'3️⃣',t:'Ke-3'},{i:'4️⃣',t:'Ke-4'},{i:'5️⃣',t:'Ke-5'},{i:'6️⃣',t:'Ke-6'}],2,'Urutan: Allah, Malaikat, Kitab, Rasul, Hari Akhir (5), Takdir (6).','Iman kepada Hari Akhir (Hari Kiamat) adalah Rukun Iman yang ke-5.'),
+      MC(12,'Mudah','🌺','الْجَنَّةُ','Balasan bagi orang bertakwa','Tempat abadi di akhirat yang penuh keindahan, sungai susu dan madu, serta kebahagiaan bagi orang-orang yang beriman dan beramal saleh adalah...',
+        [{i:'🌺',t:'Surga (Al-Jannah)'},{i:'🔥',t:'Neraka (An-Nar)'},{i:'🏜️',t:'Gurun pasir'},{i:'🌑',t:'Goa batu'}],0,'Kenikmatannya belum pernah terlihat oleh mata dan terdengar oleh telinga.','Surga adalah balasan mulia bagi hamba Allah yang beriman dan bertakwa.'),
+      MC(12,'Mudah','🔥','النَّارُ','Balasan bagi yang ingkar','Tempat hukuman yang penuh siksaan api menyala bagi orang-orang yang ingkar kepada Allah dan suka berbuat dosa adalah...',
+        [{i:'🔥',t:'Neraka (An-Nar)'},{i:'🌺',t:'Surga (Al-Jannah)'},{i:'🌴',t:'Taman kurma'},{i:'🌊',t:'Telaga Kautsar'}],0,'Kita selalu berdoa: Rabbana atina fiddunya hasanah... wa qina \'adzabannar.','Neraka adalah tempat balasan bagi orang yang durhaka kepada Allah SWT.'),
+      MC(12,'Sedang','⚖️','يَوْمُ الْمِيزَانِ','Hari penimbangan amal','Hari di akhirat kelak ketika seluruh amal kebaikan dan amal keburukan manusia ditimbang dengan seadil-adilnya disebut...',
+        [{i:'⚖️',t:'Yaumul Mizan'},{i:'🎉',t:'Yaumul Id'},{i:'🕌',t:'Yaumul Jum\'ah'},{i:'🌅',t:'Yaumul Milad'}],0,'Kata "Mizan" berarti timbangan keadilan.','Yaumul Mizan adalah hari penimbangan seluruh amal manusia.'),
+      MC(12,'Sulit','👑','جَنَّةُ الْفِرْدَوْسِ','Tingkatan surga tertinggi','Apakah nama tingkatan surga yang paling tinggi dan paling utama yang di atasnya terdapat \'Arsy Allah SWT?',
+        [{i:'👑',t:'Surga Firdaus'},{i:'🔥',t:'Neraka Jahannam'},{i:'🌋',t:'Neraka Hawiyah'},{i:'🏜️',t:'Padang Mahsyar'}],0,'Rasulullah SAW menganjurkan kita berdoa memohon Surga Firdaus.','Surga Firdaus adalah tingkatan surga yang tertinggi.'),
+      MC(12,'Sulit','🌅','يَوْمُ الْبَعْثِ','Hari kebangkitan dari kubur','Hari di mana seluruh manusia dibangkitkan kembali dari alam kubur setelah tiupan sangkakala kedua disebut...',
+        [{i:'🌅',t:'Yaumul Ba\'ats'},{i:'⚖️',t:'Yaumul Mizan'},{i:'📋',t:'Yaumul Hisab'},{i:'👥',t:'Yaumul Mahsyar'}],0,'Ba\'ats artinya kebangkitan.','Yaumul Ba\'ats adalah hari kebangkitan manusia dari alam kubur.'),
+      MULTI(12,'Sedang','🌺','أَسْمَاءُ الْجَنَّةِ','Nama-nama Surga dalam Al-Qur\'an','Manakah di bawah ini yang merupakan nama-nama Surga yang disebutkan dalam Al-Qur\'an? (Pilih 3 jawaban)',
+        [{i:'👑',t:'Surga Firdaus'},{i:'🌿',t:'Surga \'Adn'},{i:'✨',t:'Surga Na\'im'},{i:'🔥',t:'Neraka Saqar'}],[0,1,2],'Saqar adalah nama neraka.','Firdaus, \'Adn, Na\'im, Ma\'wa, dan Darussalam adalah nama-nama surga.'),
+      MULTI(12,'Sedang','🔥','أَسْمَاءُ النَّارِ','Nama-nama Neraka dalam Al-Qur\'an','Manakah di bawah ini yang merupakan nama-nama Neraka dalam Al-Qur\'an? (Pilih 3 jawaban)',
+        [{i:'🔥',t:'Neraka Jahannam'},{i:'🌋',t:'Neraka Hawiyah'},{i:'⚠️',t:'Neraka Saqar'},{i:'🌺',t:'Surga Darussalam'}],[0,1,2],'Darussalam adalah nama surga yang penuh keselamatan.','Jahannam, Hawiyah, Saqar, dan Huthamah adalah nama-nama neraka.'),
+      MULTI(12,'Sulit','🔑','مِفْتَاحُ الْجَنَّةِ','Amalan pembuka pintu Surga','Amalan apa sajakah yang dapat mengantarkan seorang Muslim menuju Surga Allah? (Pilih 3 jawaban)',
+        [{i:'☝️',t:'Beriman kepada Allah dan tidak menyekutukan-Nya'},{i:'🕌',t:'Menjaga sholat 5 waktu dan berbakti kepada orang tua'},{i:'🎁',t:'Rajin bersedekah dan berakhlak mulia'},{i:'🤥',t:'Suka menyakiti tetangga dan berbohong'}],[0,1,2],'Iman yang benar dan amal saleh adalah kunci surga.','Keimanan, sholat, bakti pada orang tua, dan akhlak mulia adalah jalan menuju surga.'),
+      MULTI(12,'Sulit','⏳','عَلَامَاتُ السَّاعَةِ','Tanda-tanda besar Hari Kiamat','Manakah peristiwa besar yang termasuk tanda-tanda datangnya Hari Kiamat Kubra? (Pilih 3 jawaban)',
+        [{i:'🌅',t:'Terbitnya matahari dari arah barat'},{i:'✨',t:'Turunnya kembali Nabi Isa AS ke bumi'},{i:'📯',t:'Ditiupnya sangkakala oleh Malaikat Israfil'},{i:'🌧️',t:'Turunnya hujan gerimis di pagi hari'}],[0,1,2],'Saat matahari terbit dari barat, pintu taubat ditutup.','Terbitnya matahari dari barat, turunnya Nabi Isa AS, dan tiupan sangkakala adalah tanda kiamat besar.'),
+      TF(12,'Mudah','🤫','عِلْمُ الْغَيْبِ','Waktu terjadinya Kiamat','Tidak ada satu pun manusia atau malaikat yang tahu kapan tanggal pasti terjadinya Hari Kiamat; hanya Allah SWT yang mengetahuinya.',true,'Bahkan Malaikat Jibril dan Nabi Muhammad SAW tidak diberi tahu tanggal pastinya.','Benar! Waktu terjadinya Hari Kiamat adalah rahasia Allah SWT.'),
+      TF(12,'Sedang','👥','أَرْضُ الْمَحْشَرِ','Padang Mahsyar','Setelah dibangkitkan dari alam kubur, seluruh manusia akan dikumpulkan di suatu tempat luas yang bernama Padang Mahsyar.',true,'Di sana setiap orang menunggu perhitungan amalnya.','Benar! Padang Mahsyar adalah tempat berkumpulnya seluruh manusia setelah bangkit dari kubur.'),
+      TF(12,'Sulit','🌉','الصِّرَاطُ','Jembatan Shirath','Jembatan yang terbentang di atas neraka menuju surga yang akan dilewati oleh seluruh manusia sesuai kadar amalnya disebut Shirath.',true,'Orang yang beriman dan beramal saleh akan melewatinya dengan cepat seperti kilat.','Benar! Shirath adalah jembatan menuju surga.'),
+      TF(12,'Sulit','📖','كِتَابُ الْأَعْمَالِ','Catatan amal di akhirat','Orang-orang yang beriman dan beramal saleh akan menerima buku catatan amalnya di akhirat dengan tangan kanan penuh kegembiraan.',true,'Dijelaskan dalam Surat Al-Haqqah dan Al-Insyiqaq.','Benar! Menerima catatan amal dengan tangan kanan adalah tanda kebahagiaan di akhirat.'),
+      SHORT(12,'Mudah','🌺','الْجَنَّةُ','Tempat balasan orang beriman','Tempat penuh kenikmatan abadi bagi orang-orang yang taat kepada Allah adalah...',['surga','jannah','al-jannah'],'Surga','Lawan dari Neraka.','Surga adalah balasan bagi orang yang beriman dan beramal saleh.'),
+      SHORT(12,'Sedang','🎺','إِسْرَافِيلُ','Malaikat peniup sangkakala','Malaikat yang bertugas meniup sangkakala sebagai tanda dimulainya Hari Kiamat adalah Malaikat...',['israfil'],'Israfil','Dimulai dengan huruf I.','Malaikat Israfil meniup sangkakala pada hari kiamat.'),
+      SHORT(12,'Sulit','👑','الْفِرْدَوْسُ','Surga tertinggi','Tingkatan surga yang paling tinggi dan paling mulia bernama Surga...',['firdaus'],'Firdaus','Dimulai dengan huruf F.','Surga Firdaus adalah tingkatan surga tertinggi.'),
+      MATCH(12,'Mudah','🌍','الْآخِرَةُ ١','Jodohkan Peristiwa Akhirat','Pasangkan istilah hari akhir di kiri dengan artinya yang benar di kanan!',
+        [{left:'Kiamat Sughra',right:'Kiamat kecil (seperti kematian/bencana)'},{left:'Kiamat Kubra',right:'Kiamat besar (hancurnya alam semesta)'},{left:'Alam Barzakh',right:'Alam kubur tempat menanti kebangkitan'}],'Sughra = kecil, Kubra = besar, Barzakh = alam kubur.','Memahami fase kehidupan akhirat mendorong kita menyiapkan bekal amal.'),
+      MATCH(12,'Sedang','⚖️','الْآخِرَةُ ٢','Jodohkan Nama-Nama Hari Akhir','Pasangkan nama hari akhir di kiri dengan maknanya di kanan!',
+        [{left:'Yaumul Ba\'ats',right:'Hari Kebangkitan dari kubur'},{left:'Yaumul Hisab',right:'Hari Perhitungan amal'},{left:'Yaumul Mizan',right:'Hari Penimbangan amal'}],'Ba\'ats = bangkit, Hisab = hitung, Mizan = timbang.','Setiap perbuatan sekecil biji sawi pun akan dihitung dan ditimbang.'),
+      MATCH(12,'Sulit','🌺','الْجَنَّةُ وَالنَّارُ','Jodohkan Penjaga & Tempatnya','Pasangkan tempat di akhirat dengan malaikat penjaganya!',
+        [{left:'Pintu Surga',right:'Dijaga Malaikat Ridwan'},{left:'Pintu Neraka',right:'Dijaga Malaikat Malik'},{left:'Alam Kubur',right:'Ditanyai Malaikat Munkar & Nakir'}],'Ridwan (Surga), Malik (Neraka), Munkar & Nakir (Kubur).','Semoga Allah SWT memasukkan kita semua ke dalam Surga Firdaus-Nya. Aamiin.')
+    ];
+
+    /* ==========================================================================
+       3. 10 BANK SOAL UNTUK PETUALANGAN KAKAK BERADIK (ALI & AISYAH)
+       (Total keseluruhan = 240 Soal Materi + 10 Soal Petualangan = 250 Soal)
+       ========================================================================== */
+    const ADVENTURE_QUESTIONS_POOL = [
+      {
+        icon: '🕌', q: 'Ali dan Aisyah melihat masjid yang megah. Kaki manakah yang kita dahulukan saat masuk ke dalam masjid?',
+        opts: ['Kaki Kanan sambil membaca doa masuk masjid', 'Kaki Kiri sambil berlari', 'Melompat dengan dua kaki'], ans: 0,
+        exp: 'Sunnah masuk masjid adalah mendahulukan kaki kanan sambil berdoa: Allahummaftah li abwaba rahmatik.'
+      },
+      {
+        icon: '🌴', q: 'Di kebun kurma, Ali memetik kurma matang untuk berbuka puasa. Apa nama makan dini hari sebelum Subuh saat puasa?',
+        opts: ['Iftar', 'Sahur', 'Tarawih'], ans: 1,
+        exp: 'Sahur adalah makan dan minum sebelum terbit fajar (Subuh) yang penuh keberkahan.'
+      },
+      {
+        icon: '💧', q: 'Aisyah menemukan oase air jernih dan ingin berwudhu. Manakah urutan yang benar dalam wudhu?',
+        opts: ['Membasuh kaki lalu wajah', 'Membasuh wajah, tangan hingga siku, mengusap kepala, lalu membasuh kaki', 'Mengusap telinga saja'], ans: 1,
+        exp: 'Wudhu harus dilakukan secara tertib dari wajah, tangan sampai siku, kepala, hingga kaki sampai mata kaki.'
+      },
+      {
+        icon: '📜', q: 'Di dalam peti kuno terdapat gulungan kisah Nabi yang membelah Laut Merah dengan tongkatnya. Siapakah Nabi tersebut?',
+        opts: ['Nabi Musa AS', 'Nabi Nuh AS', 'Nabi Yunus AS'], ans: 0,
+        exp: 'Nabi Musa AS diberi mukjizat oleh Allah SWT membelah Laut Merah saat dikejar pasukan Fir\'aun.'
+      },
+      {
+        icon: '⭐', q: 'Ali dan Aisyah memandang langit bertabur bintang. Kalimat thayyibah apa yang tepat diucapkan saat mengagumi ciptaan Allah?',
+        opts: ['Innalillahi', 'MasyaAllah / Subhanallah', 'Astaghfirullah'], ans: 1,
+        exp: 'Subhanallah (Maha Suci Allah) dan MasyaAllah diucapkan saat mengagumi keindahan ciptaan Allah.'
+      },
+      {
+        icon: '👼', q: 'Siapakah nama malaikat yang bertugas menyampaikan wahyu Al-Qur\'an kepada Nabi Muhammad SAW?',
+        opts: ['Malaikat Mikail', 'Malaikat Jibril', 'Malaikat Israfil'], ans: 1,
+        exp: 'Malaikat Jibril adalah pemimpin para malaikat yang bertugas menyampaikan wahyu.'
+      },
+      {
+        icon: '📖', q: 'Kitab suci Al-Qur\'an terdiri dari 30 Juz. Surat apakah yang wajib dibaca dalam setiap rakaat sholat?',
+        opts: ['Surat Al-Fatihah', 'Surat Al-Fil', 'Surat Al-Kautsar'], ans: 0,
+        exp: 'Surat Al-Fatihah adalah rukun bacaan dalam setiap rakaat sholat.'
+      },
+      {
+        icon: '🤝', q: 'Dalam perjalanan, Aisyah berbagi bekal roti dengan musafir yang lapar. Menurut hadits Nabi, tangan di atas (memberi) lebih baik daripada...',
+        opts: ['Tangan di bawah (meminta)', 'Tangan di saku', 'Berjalan cepat'], ans: 0,
+        exp: 'Tangan di atas (gemar berbagi dan bersedekah) lebih mulia daripada tangan di bawah.'
+      },
+      {
+        icon: '🕋', q: 'Ka\'bah yang menjadi kiblat umat Islam di seluruh dunia berada di kota suci...',
+        opts: ['Madinah', 'Makkah', 'Yerusalem'], ans: 1,
+        exp: 'Ka\'bah terletak di dalam Masjidil Haram, Kota Makkah Al-Mukarramah.'
+      },
+      {
+        icon: '🌺', q: 'Apakah nama tingkatan surga yang paling tinggi yang selalu kita mohon dalam doa kepada Allah SWT?',
+        opts: ['Surga Firdaus', 'Padang Mahsyar', 'Bukit Shafa'], ans: 0,
+        exp: 'Surga Firdaus adalah surga tertinggi dan paling utama yang disediakan Allah bagi hamba-Nya yang bertakwa.'
+      }
+    ];
+
+    /* ==========================================================================
+       4. PROGRESS & STATE PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = 'game_pintar_islami_v2_250';
+    let state = {
+      completedModules: {}, // { modId: { score: 0..20, stars: 1..3, answers: [...] } }
+      advCompleted: false,
+      teacherMode: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = {
+              completedModules: parsed.completedModules || {},
+              advCompleted: !!parsed.advCompleted,
+              teacherMode: !!parsed.teacherMode
+            };
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function isModuleUnlocked(modId) {
+      if (state.teacherMode) return true;
+      if (modId === 1) return true;
+      return !!state.completedModules[modId - 1];
+    }
+
+    function areAllModulesCompleted() {
+      for (let i = 1; i <= 12; i++) {
+        if (!state.completedModules[i]) return false;
+      }
+      return true;
+    }
+
+    function isAdventureUnlocked() {
+      return state.teacherMode || areAllModulesCompleted();
+    }
+
+    function calculateTotalStars() {
+      let stars = 0;
+      Object.values(state.completedModules).forEach(m => {
+        stars += (m.score || 0) * 3;
+      });
+      if (state.advCompleted) stars += 30; // 10 adventure questions x 3 stars
+      return stars;
+    }
+
+    function calculateCompletedQuestionsCount() {
+      let qCount = 0;
+      Object.values(state.completedModules).forEach(m => {
+        qCount += (m.score || 0);
+      });
+      if (state.advCompleted) qCount += 10;
+      return qCount;
+    }
+
+    function updateHomeUI() {
+      const stars = calculateTotalStars();
+      const doneQ = calculateCompletedQuestionsCount();
+      const doneMods = Object.keys(state.completedModules).length;
+
+      document.getElementById('home-stars').textContent = stars;
+      document.getElementById('home-max-stars').textContent = 750; // 250 x 3
+      document.getElementById('levels-stars').textContent = stars;
+      document.getElementById('home-completed-count').textContent = doneQ;
+      document.getElementById('home-total-questions').textContent = 250;
+      document.getElementById('home-modules-done').textContent = `${doneMods} / 12`;
+
+      const pct = Math.max(2, Math.round((doneQ / 250) * 100));
+      document.getElementById('home-progress-bar').style.width = pct + '%';
+
+      // Adventure button status
+      const advOpen = isAdventureUnlocked();
+      document.getElementById('home-adv-status').textContent = advOpen ? '🔓 Terbuka!' : '🔒 Terkunci';
+      document.getElementById('home-adv-status').className = advOpen ? 'text-[#2D6A4F]' : 'text-[#D62828]';
+      document.getElementById('home-adv-icon').textContent = advOpen ? '🗺️' : '🔒';
+
+      // Continue button label
+      let nextMod = MODULES_META.find(m => !state.completedModules[m.id]);
+      const contLabel = document.getElementById('btn-continue-label');
+      if (nextMod) {
+        contLabel.textContent = doneMods === 0
+          ? 'Mulai Tahap 1: Huruf Hijaiyah & Arab'
+          : `Lanjut ${nextMod.title}`;
+      } else {
+        contLabel.textContent = 'Mainkan Petualangan Akhir Ali & Aisyah!';
+      }
+
+      // Teacher mode badge
+      const tBadge = document.getElementById('teacher-badge-indicator');
+      if (tBadge) {
+        if (state.teacherMode) tBadge.classList.remove('hidden');
+        else tBadge.classList.add('hidden');
+      }
+    }
+
+    /* ==========================================================================
+       5. NAVIGATION & LOCKED STAGES MAP RENDERING
+       ========================================================================== */
+    function showScreen(id) {
+      playClick();
+      ['screen-home', 'screen-levels', 'screen-game', 'screen-review', 'screen-adventure'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+
+      if (id === 'screen-home') updateHomeUI();
+      if (id === 'screen-levels') renderModulesMap();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function continueAdventure() {
+      const nextMod = MODULES_META.find(m => !state.completedModules[m.id]);
+      if (nextMod) {
+        startModule(nextMod.id);
+      } else {
+        openFinalAdventure();
+      }
+    }
+
+    function renderModulesMap() {
+      updateHomeUI();
+      const grid = document.getElementById('modules-grid');
+      grid.innerHTML = MODULES_META.map(mod => {
+        const unlocked = isModuleUnlocked(mod.id);
+        const record = state.completedModules[mod.id];
+        const isDone = !!record;
+        const stars = record ? record.stars : 0;
+        const starStr = [1, 2, 3].map(i => i <= stars ? '⭐' : '☆').join('');
+
+        if (!unlocked) {
+          return `
+            <button onclick="showLockedAlert(${mod.id})" class="rounded-2xl p-3.5 text-left flex items-center gap-3 bg-slate-200/90 border-2 border-slate-300 opacity-80 relative overflow-hidden">
+              <div class="w-12 h-12 rounded-2xl bg-slate-300 border-2 border-slate-400 flex items-center justify-center text-2xl shrink-0">
+                🔒
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-[10px] font-black uppercase text-slate-500">TERKUNCI • ${mod.diff}</div>
+                <div class="font-black text-sm text-slate-600 truncate">${mod.title}</div>
+                <div class="text-[11px] font-bold text-slate-500 mt-0.5">Tuntaskan Materi ${mod.id - 1} dulu</div>
+              </div>
+            </button>
+          `;
+        }
+
+        return `
+          <div class="option-card rounded-2xl p-3.5 flex flex-col justify-between gap-2 ${isDone ? 'border-[#52B788] bg-[#D8F3DC]/40' : ''}">
+            <div onclick="startModule(${mod.id})" class="flex items-center gap-3 cursor-pointer">
+              <div class="w-12 h-12 rounded-2xl bg-[#FEF9C3] border-2 border-[#FFCA3A] flex items-center justify-center text-2xl shrink-0 shadow-xs">
+                ${mod.icon}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#DBEAFE] text-[#1D4ED8]">${mod.diff}</span>
+                  <span class="text-xs font-black text-amber-500">${starStr}</span>
+                </div>
+                <div class="font-black text-sm text-slate-800 leading-snug mt-1">${mod.title}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1.5 border-t border-slate-200/80 gap-2">
+              <button onclick="startModule(${mod.id})" class="flex-1 py-1.5 px-2.5 rounded-xl font-black text-xs text-white ${isDone ? 'bg-[#52B788]' : 'bg-[#1D4ED8]'}">
+                ${isDone ? `🔄 Main Lagi (${record.score}/20)` : '▶️ Mulai 20 Soal'}
+              </button>
+              ${isDone ? `
+                <button onclick="openModuleReview(${mod.id})" class="py-1.5 px-2.5 rounded-xl font-black text-xs bg-[#FFCA3A] text-[#3B2800] border border-[#D99B16]">
+                  📖 Pembahasan
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Final Adventure Gate Card
+      const gateCard = document.getElementById('final-gate-card');
+      const advOpen = isAdventureUnlocked();
+      if (advOpen) {
+        gateCard.className = 'mt-3 rounded-2xl p-4 border-3 border-[#FF595E] bg-gradient-to-r from-[#FEF9C3] via-[#D8F3DC] to-[#DBEAFE] shadow-md flex flex-col sm:flex-row items-center justify-between gap-3';
+        gateCard.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-[#FF595E] text-white flex items-center justify-center text-3xl shadow shrink-0">
+              🗺️
+            </div>
+            <div>
+              <span class="bg-[#8AC926] text-[#1A2E05] text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">TAHAP AKHIR TERBUKA!</span>
+              <h3 class="font-black text-base text-[#1D4ED8] mt-0.5">Petualangan Ali &amp; Aisyah</h3>
+              <p class="text-xs font-bold text-slate-700">Gerakkan kakak beradik sholih &amp; sholihah mencari 5 peti misi ilmu!</p>
+            </div>
+          </div>
+          <button onclick="openFinalAdventure()" class="btn-tomato w-full sm:w-auto px-5 py-3 rounded-xl font-black text-sm shrink-0">
+            🚀 Mulai Petualangan
+          </button>
+        `;
+      } else {
+        gateCard.className = 'mt-3 rounded-2xl p-4 border-2 border-slate-300 bg-slate-200/90 flex items-center justify-between gap-3';
+        gateCard.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-300 flex items-center justify-center text-2xl shrink-0">
+              🔒
+            </div>
+            <div>
+              <div class="text-[10px] font-black text-slate-500 uppercase">GERBANG PETUALANGAN AKHIR TERKUNCI</div>
+              <h3 class="font-black text-sm sm:text-base text-slate-700">Petualangan Ali &amp; Aisyah</h3>
+              <p class="text-xs font-bold text-slate-500">Tuntaskan ke-12 Materi terlebih dahulu untuk membuka misi petualangan!</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function showLockedAlert(modId) {
+      playLocked();
+      document.getElementById('locked-modal-msg').textContent =
+        `Materi ${modId} masih terkunci. Yuk selesaikan Materi ${modId - 1} sampai tuntas terlebih dahulu!`;
+      document.getElementById('modal-locked').classList.remove('hidden');
+    }
+
+    function closeLockedModal() {
+      playClick();
+      document.getElementById('modal-locked').classList.add('hidden');
+    }
+
+    /* ==========================================================================
+       6. QUIZ ENGINE (SUPPORTS ALL 5 VARIATIONS + RECORDING ANSWERS FOR REVIEW)
+       ========================================================================== */
+    let activeModId = 1;
+    let activeModQuestions = [];
+    let qIdx = 0;
+    let modScore = 0;
+    let sessionAnswersLog = []; // Stores detailed attempt for end-of-module review
+    let isAnswered = false;
+    let multiSelectedSet = new Set();
+
+    function startModule(modId) {
+      if (!isModuleUnlocked(modId)) {
+        showLockedAlert(modId);
+        return;
+      }
+      playClick();
+      activeModId = modId;
+      activeModQuestions = ALL_QUESTIONS.filter(q => q.modId === modId);
+      qIdx = 0;
+      modScore = 0;
+      sessionAnswersLog = [];
+
+      const meta = MODULES_META.find(m => m.id === modId);
+      document.getElementById('quiz-module-title').textContent = meta ? meta.title : `Materi ${modId}`;
+      document.getElementById('quiz-q-total').textContent = activeModQuestions.length;
+
+      showScreen('screen-game');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      isAnswered = false;
+      multiSelectedSet.clear();
+      const q = activeModQuestions[qIdx];
+
+      document.getElementById('quiz-q-num').textContent = qIdx + 1;
+      const pct = Math.round(((qIdx + 1) / activeModQuestions.length) * 100);
+      document.getElementById('quiz-progress-bar').style.width = pct + '%';
+
+      const typeNames = {
+        mc: '🔘 Pilihan Ganda (1 Jawaban)',
+        multi: '☑️ Pilihan Ganda Kompleks (>1 Jawaban)',
+        tf: '⚖️ Benar atau Salah',
+        short: '✍️ Isian Singkat',
+        match: '🔗 Menjodohkan (Pilih Pasangan)'
+      };
+      document.getElementById('quiz-type-badge').textContent = typeNames[q.type] || 'Kuis';
+      document.getElementById('quiz-diff-badge').textContent = `🌱 ${q.diff}`;
+      document.getElementById('quiz-question-text').textContent = q.q;
+
+      // Reset Hint & Feedback
+      const hintBox = document.getElementById('quiz-hint-box');
+      hintBox.classList.add('hidden');
+      document.getElementById('quiz-hint-text').textContent = q.hint;
+      document.getElementById('btn-hint').disabled = false;
+      document.getElementById('btn-hint').classList.remove('opacity-50');
+      document.getElementById('quiz-feedback-box').classList.add('hidden');
+
+      // Render Visual Box
+      const vBox = document.getElementById('quiz-visual-box');
+      if (q.arabic) {
+        vBox.innerHTML = `
+          <div class="flex items-center justify-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-[#1D4ED8] text-white flex items-center justify-center text-3xl shadow border-2 border-[#1E3A8A]">
+              ${q.icon}
+            </div>
+            <div class="bg-white border-3 border-[#FFCA3A] rounded-2xl px-5 py-2 shadow-xs">
+              <span class="font-arabic text-3xl sm:text-4xl font-bold text-[#1D4ED8]">${q.arabic}</span>
+            </div>
+          </div>
+          <div class="text-[11px] font-extrabold text-slate-600 mt-1.5">${q.cap || ''}</div>
+        `;
+      } else {
+        vBox.innerHTML = `
+          <div class="flex items-center justify-center gap-3">
+            <div class="w-16 h-16 rounded-3xl bg-white border-3 border-[#FF595E] shadow-sm flex items-center justify-center text-4xl">
+              ${q.icon}
+            </div>
+            <div class="text-left max-w-[240px]">
+              <div class="text-[10px] font-black uppercase text-[#D62828]">Ilustrasi Materi</div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-700 leading-snug mt-0.5">${q.cap || ''}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Render Input Area Based on Question Type
+      const area = document.getElementById('quiz-answer-area');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      if (q.type === 'mc') {
+        area.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${q.opts.map((o, idx) => `
+              <button onclick="submitMC(${idx})" id="mc-opt-${idx}" class="option-card rounded-2xl p-3 text-left flex items-center gap-3 w-full">
+                <div class="w-11 h-11 rounded-xl bg-[#DBEAFE] border-2 border-[#93C5FD] flex flex-col items-center justify-center shrink-0">
+                  <span class="text-xl leading-none">${o.i}</span>
+                  <span class="text-[9px] font-black text-[#1D4ED8] mt-0.5">${letters[idx]}</span>
+                </div>
+                <span class="font-extrabold text-xs sm:text-sm text-slate-800 leading-snug flex-1">${o.t}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (q.type === 'multi') {
+        area.innerHTML = `
+          <div class="bg-[#FEF9C3] border border-[#FFCA3A] rounded-xl px-3 py-1.5 text-[11px] font-extrabold text-[#3B2800] mb-2 text-center">
+            ☑️ Klik beberapa kotak jawaban yang benar, lalu tekan tombol <strong>Periksa Jawaban</strong>!
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+            ${q.opts.map((o, idx) => `
+              <button onclick="toggleMultiOpt(${idx})" id="multi-opt-${idx}" class="option-card rounded-2xl p-3 text-left flex items-center gap-3 w-full">
+                <div id="multi-chk-${idx}" class="w-7 h-7 rounded-lg border-2 border-slate-400 bg-white flex items-center justify-center font-black text-sm shrink-0">
+                  
+                </div>
+                <span class="text-xl">${o.i}</span>
+                <span class="font-extrabold text-xs sm:text-sm text-slate-800 leading-snug flex-1">${o.t}</span>
+              </button>
+            `).join('')}
+          </div>
+          <button onclick="submitMulti()" id="btn-submit-multi" class="btn-cobalt w-full py-3 rounded-2xl font-black text-sm sm:text-base shadow">
+            ✅ Periksa Jawaban Pilihan Ganda Kompleks
+          </button>
+        `;
+      } else if (q.type === 'tf') {
+        area.innerHTML = `
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="submitTF(true)" id="tf-btn-true" class="btn-mint py-5 px-4 rounded-3xl font-black text-lg sm:text-xl shadow-md flex flex-col items-center justify-center gap-1">
+              <span class="text-3xl">⭕</span>
+              <span>BENAR</span>
+            </button>
+            <button onclick="submitTF(false)" id="tf-btn-false" class="btn-tomato py-5 px-4 rounded-3xl font-black text-lg sm:text-xl shadow-md flex flex-col items-center justify-center gap-1">
+              <span class="text-3xl">❌</span>
+              <span>SALAH</span>
+            </button>
+          </div>
+        `;
+      } else if (q.type === 'short') {
+        area.innerHTML = `
+          <div class="bg-[#FFFDF7] border-2 border-[#52B788] rounded-2xl p-4 shadow-sm">
+            <label class="block text-xs font-black text-[#1D4ED8] uppercase mb-1.5">✍️ Ketik Jawaban Singkatmu di Bawah Ini:</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="short-input" autocomplete="off" placeholder="Tulis jawabanmu di sini..."
+                onkeydown="if(event.key==='Enter') submitShort()"
+                class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-[#1D4ED8] focus:outline-none font-extrabold text-base text-slate-800 bg-white" />
+              <button onclick="submitShort()" id="btn-submit-short" class="btn-lime px-6 py-3 rounded-xl font-black text-sm sm:text-base shadow shrink-0">
+                ✅ Cek Jawaban
+              </button>
+            </div>
+          </div>
+        `;
+        setTimeout(() => {
+          const inp = document.getElementById('short-input');
+          if (inp) inp.focus();
+        }, 100);
+      } else if (q.type === 'match') {
+        // Shuffle right-side options for the dropdown
+        const rightChoices = [...q.pairs.map(p => p.right)].sort(() => Math.random() - 0.5);
+        area.innerHTML = `
+          <div class="bg-[#FFFDF7] border-2 border-[#52B788] rounded-2xl p-3.5 shadow-sm space-y-2.5 mb-3">
+            <div class="text-xs font-black text-[#1D4ED8] uppercase">🔗 Pilih Pasangan yang Tepat untuk Setiap Baris:</div>
+            ${q.pairs.map((pair, rIdx) => `
+              <div id="match-row-${rIdx}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#D8F3DC]/45 border border-[#52B788]/50 rounded-xl p-2.5">
+                <div class="font-black text-xs sm:text-sm text-slate-800 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-[#1D4ED8] text-white text-xs flex items-center justify-center shrink-0">${rIdx + 1}</span>
+                  <span>${pair.left}</span>
+                </div>
+                <select id="match-sel-${rIdx}" class="px-3 py-2 rounded-xl border-2 border-slate-300 bg-white font-extrabold text-xs sm:text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none sm:max-w-[230px]">
+                  <option value="">-- Pilih Jawaban --</option>
+                  ${rightChoices.map(rc => `<option value="${rc.replace(/"/g, '&quot;')}">${rc}</option>`).join('')}
+                </select>
+              </div>
+            `).join('')}
+          </div>
+          <button onclick="submitMatch()" id="btn-submit-match" class="btn-cobalt w-full py-3 rounded-2xl font-black text-sm sm:text-base shadow">
+            ✅ Periksa Hasil Menjodohkan
+          </button>
+        `;
+      }
+    }
+
+    function useHint() {
+      if (isAnswered) return;
+      playClick();
+      document.getElementById('quiz-hint-box').classList.remove('hidden');
+      document.getElementById('btn-hint').disabled = true;
+      document.getElementById('btn-hint').classList.add('opacity-50');
+    }
+
+    // --- Submission Handlers for All 5 Question Types ---
+    function submitMC(idx) {
+      if (isAnswered) return;
+      isAnswered = true;
+      const q = activeModQuestions[qIdx];
+      const correct = idx === q.ans;
+
+      q.opts.forEach((_, i) => {
+        const b = document.getElementById(`mc-opt-${i}`);
+        b.disabled = true;
+        if (i === q.ans) b.classList.add('option-correct');
+        else if (i === idx && !correct) b.classList.add('option-wrong');
+      });
+
+      recordAndShowFeedback(
+        correct,
+        q.opts[idx].t,
+        q.opts[q.ans].t,
+        q.exp
+      );
+    }
+
+    function toggleMultiOpt(idx) {
+      if (isAnswered) return;
+      playClick();
+      const card = document.getElementById(`multi-opt-${idx}`);
+      const chk = document.getElementById(`multi-chk-${idx}`);
+      if (multiSelectedSet.has(idx)) {
+        multiSelectedSet.delete(idx);
+        card.classList.remove('option-selected');
+        chk.textContent = '';
+      } else {
+        multiSelectedSet.add(idx);
+        card.classList.add('option-selected');
+        chk.textContent = '✓';
+      }
+    }
+
+    function submitMulti() {
+      if (isAnswered) return;
+      if (multiSelectedSet.size === 0) {
+        playWrong();
+        return;
+      }
+      isAnswered = true;
+      const q = activeModQuestions[qIdx];
+      const chosen = Array.from(multiSelectedSet).sort((a, b) => a - b);
+      const expected = [...q.ans].sort((a, b) => a - b);
+      const correct = chosen.length === expected.length && chosen.every((v, i) => v === expected[i]);
+
+      document.getElementById('btn-submit-multi').disabled = true;
+      document.getElementById('btn-submit-multi').classList.add('opacity-50');
+
+      q.opts.forEach((_, i) => {
+        const card = document.getElementById(`multi-opt-${i}`);
+        card.disabled = true;
+        card.classList.remove('option-selected');
+        if (expected.includes(i)) card.classList.add('option-correct');
+        else if (chosen.includes(i)) card.classList.add('option-wrong');
+      });
+
+      const userStr = chosen.map(i => q.opts[i].t).join(', ');
+      const rightStr = expected.map(i => q.opts[i].t).join(', ');
+      recordAndShowFeedback(correct, userStr, rightStr, q.exp);
+    }
+
+    function submitTF(val) {
+      if (isAnswered) return;
+      isAnswered = true;
+      const q = activeModQuestions[qIdx];
+      const correct = val === q.ans;
+
+      document.getElementById('tf-btn-true').disabled = true;
+      document.getElementById('tf-btn-false').disabled = true;
+      if (!correct) {
+        document.getElementById(val ? 'tf-btn-true' : 'tf-btn-false').classList.add('opacity-60');
+      }
+
+      recordAndShowFeedback(
+        correct,
+        val ? 'BENAR' : 'SALAH',
+        q.ans ? 'BENAR' : 'SALAH',
+        q.exp
+      );
+    }
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/['’`\-]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function submitShort() {
+      if (isAnswered) return;
+      const inp = document.getElementById('short-input');
+      const rawVal = inp.value.trim();
+      if (!rawVal) {
+        playWrong();
+        inp.focus();
+        return;
+      }
+      isAnswered = true;
+      inp.disabled = true;
+      document.getElementById('btn-submit-short').disabled = true;
+
+      const q = activeModQuestions[qIdx];
+      const normUser = normalizeText(rawVal);
+      const correct = q.valid.some(v => normalizeText(v) === normUser);
+
+      inp.classList.add(correct ? 'border-[#52B788]' : 'border-[#FF595E]', correct ? 'bg-[#D8F3DC]' : 'bg-[#FFE5E6]');
+      recordAndShowFeedback(correct, rawVal, q.ansText, q.exp);
+    }
+
+    function submitMatch() {
+      if (isAnswered) return;
+      const q = activeModQuestions[qIdx];
+      const userSelections = [];
+      for (let i = 0; i < q.pairs.length; i++) {
+        const sel = document.getElementById(`match-sel-${i}`);
+        if (!sel.value) {
+          playWrong();
+          sel.focus();
+          return;
+        }
+        userSelections.push(sel.value);
+      }
+
+      isAnswered = true;
+      document.getElementById('btn-submit-match').disabled = true;
+      document.getElementById('btn-submit-match').classList.add('opacity-50');
+
+      let allRight = true;
+      q.pairs.forEach((pair, i) => {
+        const sel = document.getElementById(`match-sel-${i}`);
+        const row = document.getElementById(`match-row-${i}`);
+        sel.disabled = true;
+        if (userSelections[i] === pair.right) {
+          row.classList.add('bg-[#D8F3DC]', 'border-[#52B788]');
+        } else {
+          allRight = false;
+          row.classList.add('bg-[#FFE5E6]', 'border-[#FF595E]');
+        }
+      });
+
+      const userSummary = q.pairs.map((p, i) => `${p.left} → ${userSelections[i]}`).join(' | ');
+      const rightSummary = q.pairs.map(p => `${p.left} → ${p.right}`).join(' | ');
+      recordAndShowFeedback(allRight, userSummary, rightSummary, q.exp);
+    }
+
+    function recordAndShowFeedback(isCorrect, userAnswerText, correctAnswerText, explanation) {
+      const q = activeModQuestions[qIdx];
+      if (isCorrect) {
+        playCorrect();
+        modScore++;
+      } else {
+        playWrong();
+      }
+
+      sessionAnswersLog.push({
+        num: qIdx + 1,
+        question: q.q,
+        userAnswer: userAnswerText,
+        correctAnswer: correctAnswerText,
+        isCorrect,
+        explanation
+      });
+
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const fbIcon = document.getElementById('feedback-icon');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbExp = document.getElementById('feedback-explanation');
+
+      if (isCorrect) {
+        fbBox.className = 'rounded-2xl p-3.5 border-2 mb-3 animate-pop bg-[#D8F3DC] border-[#52B788] text-[#1B4332]';
+        fbIcon.textContent = '🎉';
+        fbTitle.textContent = 'MasyaAllah, Jawabanmu Benar! (+3 ⭐)';
+      } else {
+        fbBox.className = 'rounded-2xl p-3.5 border-2 mb-3 animate-pop bg-[#FFE5E6] border-[#FF595E] text-[#7F1D1D]';
+        fbIcon.textContent = '💡';
+        fbTitle.textContent = `Belum Tepat! Jawaban Benar: ${correctAnswerText}`;
+      }
+
+      fbExp.textContent = explanation;
+      fbBox.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      playClick();
+      if (qIdx + 1 < activeModQuestions.length) {
+        qIdx++;
+        renderQuizQuestion();
+      } else {
+        completeModuleAndShowReview();
+      }
+    }
+
+    /* ==========================================================================
+       7. PEMBAHASAN LENGKAP SETIAP SELESAI MATERI (20 SOAL)
+       ========================================================================== */
+    function completeModuleAndShowReview() {
+      playFanfare();
+      const total = activeModQuestions.length; // 20
+      const stars = modScore >= 18 ? 3 : modScore >= 12 ? 2 : 1;
+
+      const prev = state.completedModules[activeModId];
+      if (!prev || modScore >= prev.score) {
+        state.completedModules[activeModId] = {
+          score: modScore,
+          stars,
+          answers: sessionAnswersLog
+        };
+      } else {
+        // Always update latest answers log so child sees what they just worked on
+        state.completedModules[activeModId].answers = sessionAnswersLog;
+      }
+      saveState();
+
+      if (stars === 3) launchConfetti();
+      renderReviewScreen(activeModId, modScore, stars, sessionAnswersLog);
+    }
+
+    function openModuleReview(modId) {
+      playClick();
+      const rec = state.completedModules[modId];
+      if (!rec) return;
+      activeModId = modId;
+      renderReviewScreen(modId, rec.score, rec.stars, rec.answers || []);
+    }
+
+    function renderReviewScreen(modId, score, stars, logList) {
+      const meta = MODULES_META.find(m => m.id === modId);
+      document.getElementById('review-module-title').textContent = meta ? meta.title : `Materi ${modId}`;
+      document.getElementById('review-score').textContent = score;
+      document.getElementById('review-total').textContent = 20;
+      document.getElementById('review-stars-icons').textContent = [1, 2, 3].map(i => i <= stars ? '⭐' : '☆').join(' ');
+
+      const unlockMsg = document.getElementById('review-unlock-msg');
+      const nextBtn = document.getElementById('btn-review-next');
+      if (modId < 12) {
+        unlockMsg.textContent = `🔓 Tahap berikutnya (${MODULES_META[modId].title}) telah TERBUKA!`;
+        nextBtn.textContent = `🚀 Lanjut Materi ${modId + 1}`;
+      } else if (isAdventureUnlocked()) {
+        unlockMsg.textContent = '🎉 Selamat! Petualangan Kakak Beradik Ali & Aisyah telah TERBUKA!';
+        nextBtn.textContent = '🗺️ Petualangan Ali & Aisyah';
+      } else {
+        unlockMsg.textContent = '🔓 Materi 12 tuntas! Pastikan materi 1–11 juga selesai untuk membuka Petualangan Akhir.';
+        nextBtn.textContent = '🗺️ Peta Materi';
+      }
+
+      // Render all 20 items review cards
+      const container = document.getElementById('review-list-container');
+      container.innerHTML = logList.map(item => `
+        <div class="rounded-2xl p-3 border-2 ${item.isCorrect ? 'bg-[#D8F3DC]/50 border-[#52B788]' : 'bg-[#FFE5E6]/60 border-[#FF595E]'}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-black text-[#1D4ED8]">Soal #${item.num}</span>
+            <span class="text-[11px] font-black px-2 py-0.5 rounded-full ${item.isCorrect ? 'bg-[#52B788] text-white' : 'bg-[#FF595E] text-white'}">
+              ${item.isCorrect ? '✓ Benar (+3 ⭐)' : '✗ Perlu Belajar Lagi'}
+            </span>
+          </div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">${item.question}</div>
+          <div class="text-xs font-bold space-y-0.5 bg-white/80 rounded-xl p-2 border border-slate-200">
+            <div>Jawabanmu: <strong class="${item.isCorrect ? 'text-[#2D6A4F]' : 'text-[#D62828]'}">${item.userAnswer}</strong></div>
+            ${!item.isCorrect ? `<div>Kunci Jawaban: <strong class="text-[#2D6A4F]">${item.correctAnswer}</strong></div>` : ''}
+            <div class="text-slate-600 pt-1 border-t border-slate-100 mt-1">💡 <strong>Pembahasan:</strong> ${item.explanation}</div>
+          </div>
+        </div>
+      `).join('');
+
+      showScreen('screen-review');
+    }
+
+    function proceedAfterReview() {
+      if (activeModId < 12) {
+        startModule(activeModId + 1);
+      } else if (isAdventureUnlocked()) {
+        openFinalAdventure();
+      } else {
+        showScreen('screen-levels');
+      }
+    }
+
+    function replayCurrentModule() {
+      startModule(activeModId);
+    }
+
+    /* ==========================================================================
+       8. GAME PETUALANGAN KAKAK BERADIK SHOLIH & SHOLIHAH (ALI & AISYAH)
+       8x7 Interactive Grid Map with Directional Controls (Atas, Bawah, Kiri, Kanan)
+       ========================================================================== */
+    const MAP_COLS = 8;
+    const MAP_ROWS = 7;
+
+    // 0: Path, 1: Palm Tree/Rock Obstacle, 2: Treasure Chest Mission, 3: Bonus Star, 4: Masjid Cahaya Goal
+    const INITIAL_MAP = [
+      [0, 0, 1, 0, 2, 0, 1, 0],
+      [1, 0, 0, 0, 1, 0, 0, 0],
+      [2, 0, 1, 3, 0, 0, 1, 2],
+      [0, 1, 0, 0, 1, 0, 0, 0],
+      [0, 0, 0, 2, 0, 1, 3, 0],
+      [1, 3, 1, 0, 0, 0, 0, 1],
+      [0, 0, 0, 0, 1, 2, 0, 4]
+    ];
+
+    let advGrid = [];
+    let playerPos = { x: 0, y: 0 };
+    let chestsOpened = 0;
+    let activeChestCoords = null;
+    let advMissionQuestions = [];
+
+    function openFinalAdventure() {
+      if (!isAdventureUnlocked()) {
+        playLocked();
+        document.getElementById('locked-modal-msg').textContent =
+          'Petualangan Kakak Beradik Ali & Aisyah masih terkunci! Selesaikan semua 12 Materi terlebih dahulu ya.';
+        document.getElementById('modal-locked').classList.remove('hidden');
+        return;
+      }
+      resetAdventureMap();
+      showScreen('screen-adventure');
+    }
+
+    function resetAdventureMap() {
+      advGrid = INITIAL_MAP.map(row => [...row]);
+      playerPos = { x: 0, y: 0 };
+      chestsOpened = 0;
+      activeChestCoords = null;
+      // Pick 5 random questions from the 10 Adventure Mission Pool
+      advMissionQuestions = [...ADVENTURE_QUESTIONS_POOL].sort(() => Math.random() - 0.5).slice(0, 5);
+      renderAdventureMap();
+    }
+
+    function renderAdventureMap() {
+      document.getElementById('adv-chests-count').textContent = chestsOpened;
+      const container = document.getElementById('adventure-map-grid');
+      let html = '';
+
+      for (let y = 0; y < MAP_ROWS; y++) {
+        for (let x = 0; x < MAP_COLS; x++) {
+          const isPlayer = playerPos.x === x && playerPos.y === y;
+          const cell = advGrid[y][x];
+          let bgClass = 'bg-[#FFFDF7]/90 border-[#CBD5E1]';
+          let content = '';
+
+          if (cell === 1) {
+            bgClass = 'bg-[#8AC926]/45 border-[#52B788]';
+            content = '<span class="text-lg sm:text-2xl">🌴</span>';
+          } else if (cell === 2) {
+            bgClass = 'bg-[#FEF9C3] border-[#FFCA3A] pulse-treasure';
+            content = '<span class="text-lg sm:text-2xl">🧰</span>';
+          } else if (cell === 3) {
+            bgClass = 'bg-[#DBEAFE]/70 border-[#93C5FD]';
+            content = '<span class="text-base sm:text-xl">⭐</span>';
+          } else if (cell === 4) {
+            bgClass = chestsOpened >= 5
+              ? 'bg-[#FFCA3A] border-[#FF595E] pulse-treasure'
+              : 'bg-slate-200 border-slate-400';
+            content = `<span class="text-xl sm:text-2xl">${chestsOpened >= 5 ? '🕌' : '⛩️'}</span>`;
+          }
+
+          if (isPlayer) {
+            bgClass = 'bg-[#1D4ED8] border-[#1E3A8A] shadow-md scale-105 z-10';
+            content = `
+              <div class="flex items-center justify-center leading-none text-base sm:text-xl" title="Ali & Aisyah">
+                👦👧
+              </div>
+            `;
+          }
+
+          html += `
+            <div class="rounded-xl border-2 flex items-center justify-center transition-all duration-150 ${bgClass}">
+              ${content}
+            </div>
+          `;
+        }
+      }
+      container.innerHTML = html;
+    }
+
+    function moveAdventure(dx, dy) {
+      if (document.getElementById('screen-adventure').classList.contains('hidden')) return;
+      if (!document.getElementById('modal-adv-quiz').classList.contains('hidden')) return;
+
+      const nx = playerPos.x + dx;
+      const ny = playerPos.y + dy;
+
+      if (nx < 0 || nx >= MAP_COLS || ny < 0 || ny >= MAP_ROWS) {
+        playWrong();
+        return;
+      }
+
+      const targetCell = advGrid[ny][nx];
+      if (targetCell === 1) {
+        // Palm tree obstacle
+        playWrong();
+        return;
+      }
+
+      playClick();
+      playerPos = { x: nx, y: ny };
+
+      if (targetCell === 3) {
+        // Bonus Star
+        playCorrect();
+        advGrid[ny][nx] = 0;
+      } else if (targetCell === 2) {
+        // Trigger Chest Quiz Modal
+        activeChestCoords = { x: nx, y: ny };
+        renderAdventureMap();
+        openChestQuizModal();
+        return;
+      } else if (targetCell === 4) {
+        // Goal Masjid
+        if (chestsOpened < 5) {
+          playLocked();
+          document.getElementById('locked-modal-msg').textContent =
+            `Masih ada ${5 - chestsOpened} Peti Ilmu yang belum dibuka! Kumpulkan semua 5 peti terlebih dahulu sebelum masuk Masjid Cahaya.`;
+          document.getElementById('modal-locked').classList.remove('hidden');
+        } else {
+          playFanfare();
+          state.advCompleted = true;
+          saveState();
+          updateHomeUI();
+          launchConfetti();
+          document.getElementById('modal-adv-win').classList.remove('hidden');
+        }
+      }
+
+      renderAdventureMap();
+    }
+
+    // Keyboard Arrow Support for Adventure
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('screen-adventure').classList.contains('hidden')) return;
+      if (!document.getElementById('modal-adv-quiz').classList.contains('hidden')) return;
+      if (e.key === 'ArrowUp') { e.preventDefault(); moveAdventure(0, -1); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); moveAdventure(0, 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); moveAdventure(-1, 0); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); moveAdventure(1, 0); }
+    });
+
+    function openChestQuizModal() {
+      const mQ = advMissionQuestions[chestsOpened] || ADVENTURE_QUESTIONS_POOL[0];
+      document.getElementById('adv-q-badge').textContent = `Peti Misi ${chestsOpened + 1} / 5`;
+      document.getElementById('adv-q-icon').textContent = mQ.icon;
+      document.getElementById('adv-q-text').textContent = mQ.q;
+
+      const fb = document.getElementById('adv-q-feedback');
+      fb.classList.add('hidden');
+
+      const optsDiv = document.getElementById('adv-q-options');
+      optsDiv.innerHTML = mQ.opts.map((opt, idx) => `
+        <button onclick="answerChestQuiz(${idx})" class="option-card w-full p-3 rounded-2xl text-left font-extrabold text-xs sm:text-sm text-slate-800 flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-[#1D4ED8] text-white text-xs flex items-center justify-center shrink-0">${['A', 'B', 'C'][idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('modal-adv-quiz').classList.remove('hidden');
+    }
+
+    function answerChestQuiz(idx) {
+      const mQ = advMissionQuestions[chestsOpened] || ADVENTURE_QUESTIONS_POOL[0];
+      const fb = document.getElementById('adv-q-feedback');
+      if (idx === mQ.ans) {
+        playCorrect();
+        fb.className = 'rounded-xl p-2.5 text-xs font-bold mb-2 bg-[#D8F3DC] border border-[#52B788] text-[#1B4332]';
+        fb.textContent = `🎉 Benar! ${mQ.exp}`;
+        fb.classList.remove('hidden');
+
+        setTimeout(() => {
+          if (activeChestCoords) {
+            advGrid[activeChestCoords.y][activeChestCoords.x] = 0;
+          }
+          chestsOpened++;
+          document.getElementById('modal-adv-quiz').classList.add('hidden');
+          renderAdventureMap();
+        }, 1200);
+      } else {
+        playWrong();
+        fb.className = 'rounded-xl p-2.5 text-xs font-bold mb-2 bg-[#FFE5E6] border border-[#FF595E] text-[#7F1D1D]';
+        fb.textContent = '💡 Belum tepat, coba pilih jawaban yang lain ya!';
+        fb.classList.remove('hidden');
+      }
+    }
+
+    function closeAdvWinModal() {
+      playClick();
+      document.getElementById('modal-adv-win').classList.add('hidden');
+      showScreen('screen-home');
+    }
+
+    /* ==========================================================================
+       9. SETTINGS, MODALS & CONFETTI
+       ========================================================================== */
+    function openAgeModal() { playClick(); document.getElementById('modal-age').classList.remove('hidden'); }
+    function closeAgeModal() { playClick(); document.getElementById('modal-age').classList.add('hidden'); }
+
+    function openSettingsModal() {
+      playClick();
+      updateSoundButtons();
+      updateTeacherButton();
+      document.getElementById('btn-reset-confirm').textContent = '🗑️ Hapus Semua Progres & Kunci Ulang';
+      document.getElementById('modal-settings').classList.remove('hidden');
+    }
+    function closeSettingsModal() { playClick(); document.getElementById('modal-settings').classList.add('hidden'); }
+
+    function updateTeacherButton() {
+      const btn = document.getElementById('btn-teacher-mode');
+      if (!btn) return;
+      if (state.teacherMode) {
+        btn.textContent = 'AKTIF 🔓';
+        btn.className = 'px-3.5 py-2 rounded-xl font-black text-xs bg-[#8AC926] text-[#1A2E05] shrink-0';
+      } else {
+        btn.textContent = 'NONAKTIF 🔒';
+        btn.className = 'px-3.5 py-2 rounded-xl font-black text-xs bg-slate-300 text-slate-800 shrink-0';
+      }
+    }
+
+    function toggleTeacherMode() {
+      playClick();
+      state.teacherMode = !state.teacherMode;
+      saveState();
+      updateTeacherButton();
+      updateHomeUI();
+      if (!document.getElementById('screen-levels').classList.contains('hidden')) {
+        renderModulesMap();
+      }
+    }
+
+    let resetArmed = false;
+    function confirmResetProgress() {
+      playClick();
+      const btn = document.getElementById('btn-reset-confirm');
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = '⚠️ Klik Sekali Lagi untuk Yakin Hapus!';
+        setTimeout(() => { resetArmed = false; }, 4000);
+      } else {
+        state = { completedModules: {}, advCompleted: false, teacherMode: false };
+        saveState();
+        updateTeacherButton();
+        updateHomeUI();
+        resetArmed = false;
+        btn.textContent = '✅ Progres Direset & Tahap Dikunci Ulang!';
+      }
+    }
+
+    function confirmExitQuiz() { playClick(); document.getElementById('modal-exit').classList.remove('hidden'); }
+    function closeExitModal() { playClick(); document.getElementById('modal-exit').classList.add('hidden'); }
+    function exitToHome() { closeExitModal(); showScreen('screen-home'); }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#FF595E', '#FFCA3A', '#52B788', '#1D4ED8', '#8AC926'];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 8 + Math.random() * 8,
+        h: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: 2.5 + Math.random() * 3.5,
+        angle: Math.random() * 360
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.angle += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 135) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateHomeUI();
+      updateSoundButtons();
+    });
+  </script>
+</body>
+</html>
